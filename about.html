@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About KrushiLink | Organic From Farmers</title>
+
+<meta name="description"
+content="Learn about KrushiLink, a farmer-to-customer marketplace connecting organic farmers directly with buyers. Founded by Devraj Kasar.">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.about-page{
+background:#f7faf7;
+min-height:100vh;
+padding:40px 0 70px;
+}
+
+.about-hero{
+text-align:center;
+margin-bottom:40px;
+}
+
+.about-hero h1{
+margin:10px 0;
+font-size:2.6rem;
+}
+
+.about-hero p{
+max-width:760px;
+margin:auto;
+line-height:1.8;
+color:var(--text-light);
+}
+
+.about-grid{
+display:grid;
+grid-template-columns:1.3fr .7fr;
+gap:25px;
+align-items:start;
+}
+
+.about-card{
+background:white;
+border:1px solid var(--border);
+border-radius:20px;
+padding:28px;
+margin-bottom:20px;
+}
+
+.about-card h2{
+margin-top:0;
+margin-bottom:15px;
+}
+
+.about-card p{
+line-height:1.8;
+color:var(--text-light);
+}
+
+.highlight-box{
+background:var(--primary-light);
+border-left:5px solid var(--primary);
+padding:18px;
+border-radius:12px;
+margin:20px 0;
+}
+
+.values-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+margin-top:20px;
+}
+
+.value-card{
+background:#f7faf7;
+border:1px solid var(--border);
+border-radius:15px;
+padding:18px;
+text-align:center;
+}
+
+.value-card div:first-child{
+font-size:2rem;
+margin-bottom:10px;
+}
+
+.founder-card{
+text-align:center;
+}
+
+.founder-avatar{
+width:120px;
+height:120px;
+margin:auto;
+background:var(--primary-light);
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:3.2rem;
+margin-bottom:15px;
+}
+
+.founder-name{
+font-size:1.3rem;
+font-weight:800;
+}
+
+.founder-role{
+color:var(--primary);
+font-weight:700;
+margin-top:5px;
+}
+
+.founder-bio{
+margin-top:15px;
+line-height:1.8;
+color:var(--text-light);
+}
+
+.timeline{
+margin-top:15px;
+}
+
+.timeline-item{
+display:flex;
+gap:15px;
+margin-bottom:20px;
+}
+
+.timeline-dot{
+width:16px;
+height:16px;
+background:var(--primary);
+border-radius:50%;
+margin-top:6px;
+flex-shrink:0;
+}
+
+.timeline-content strong{
+display:block;
+margin-bottom:5px;
+}
+
+.cta-card{
+background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+color:white;
+text-align:center;
+}
+
+.cta-card p{
+color:#f0fdf4;
+}
+
+.cta-buttons{
+display:flex;
+justify-content:center;
+gap:12px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+@media(max-width:900px){
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.values-grid{
+grid-template-columns:1fr;
+}
+
+.about-hero h1{
+font-size:2rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="container navbar-inner">
+
+<a href="index.html" class="logo">🌱 KrushiLink</a>
+
+<nav class="nav-links">
+<a href="index.html">Home</a>
+<a href="products.html">Organic Produce</a>
+<a href="farmers.html">Farmers</a>
+<a href="prebook.html">Pre-Book</a>
+<a href="ready-to-cook.html">Ready-to-Cook</a>
+<a href="bulk-orders.html">Bulk Orders</a>
+</nav>
+
+<div class="nav-actions">
+
+<a href="chat.html" class="nav-icon">💬</a>
+
+<a href="cart.html" class="nav-icon">
+🛒
+<span id="cartCount">0</span>
+</a>
+
+<a href="farmer-register.html" class="btn btn-primary btn-small">
+Join as Farmer
+</a>
+
+</div>
+
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+</div>
+
+</header>
+
+<main class="about-page">
+
+<div class="container">
+
+<div class="about-hero">
+
+<span class="section-label">🌱 OUR STORY</span>
+
+<h1>Connecting Organic Farmers Directly with Customers</h1>
+
+<p>
+KrushiLink is a farmer-to-customer marketplace built to create a transparent,
+trustworthy, and sustainable way for people to buy fresh organic vegetables and fruits directly from local farmers.
+</p>
+
+</div>
+
+<div class="about-grid">
+
+<div>
+
+<div class="about-card">
+
+<h2>Our Vision</h2>
+
+<p>
+KrushiLink was created with one simple idea — organic food should reach people directly from the farms where it is grown.
+Instead of relying on multiple middlemen, we aim to create a platform where farmers can showcase their harvest,
+customers can discover genuine organic produce, and both sides can communicate directly.
+</p>
+
+<div class="highlight-box">
+
+<strong>Our Mission</strong>
+
+<p style="margin:8px 0 0;color:#2e7d32;">
+Empower farmers with digital opportunities while helping customers access fresh,
+chemical-free vegetables and fruits with complete transparency.
+</p>
+
+</div>
+
+<p>
+The platform also supports upcoming harvest pre-booking, ready-to-cook vegetables,
+and bulk orders for restaurants and businesses, making organic farming more profitable and accessible.
+</p>
+
+</div>
+
+<div class="about-card">
+
+<h2>What Makes KrushiLink Different?</h2>
+
+<div class="values-grid">
+
+<div class="value-card">
+<div>🥬</div>
+<strong>100% Organic Focus</strong>
+<p>Only organic vegetables and fruits are prioritized.</p>
+</div>
+
+<div class="value-card">
+<div>🤝</div>
+<strong>Direct Farmer Connection</strong>
+<p>Customers communicate directly with farmers.</p>
+</div>
+
+<div class="value-card">
+<div>📅</div>
+<strong>Pre-Booking</strong>
+<p>Reserve upcoming harvests before they're ready.</p>
+</div>
+
+<div class="value-card">
+<div>✂️</div>
+<strong>Ready-to-Cook</strong>
+<p>Choose raw or freshly cut vegetables.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="about-card">
+
+<h2>Our Journey</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<strong>Idea Born</strong>
+Started with the goal of reducing the gap between farmers and customers.
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<strong>Marketplace Concept</strong>
+Designed a platform where farmers can list produce and customers can connect directly.
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+<div class="timeline-content">
+<strong>Hackathon Prototype</strong>
+Built KrushiLink as a complete web prototype showcasing the future of digital agriculture.
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="about-card founder-card">
+
+<div class="founder-avatar">👨‍💻</div>
+
+<div class="founder-name">Devraj Kasar</div>
+
+<div class="founder-role">Founder • KrushiLink</div>
+
+<div class="founder-bio">
+
+As the founder of KrushiLink, my vision is to use technology to strengthen the connection between farmers and consumers.
+I believe digital platforms should not replace farmers—they should empower them by giving them direct access to customers,
+better visibility for their produce, and fairer opportunities in the marketplace.
+
+</div>
+
+</div>
+
+<div class="about-card">
+
+<h2>Platform Features</h2>
+
+<list gap=3 maxMarkerSize=lg marker=bullet><list-item marker={<icon name=check-circle color=success/>}>
+    Organic vegetables & fruits marketplace
+  </list-item><list-item marker={<icon name=check-circle color=success/>}>
+    Farmer registration & dashboard
+  </list-item><list-item marker={<icon name=check-circle color=success/>}>
+    Customer shopping cart
+  </list-item><list-item marker={<icon name=check-circle color=success/>}>
+    Direct farmer communication
+  </list-item><list-item marker={<icon name=check-circle color=success/>}>
+    Pre-book upcoming harvests
+  </list-item><list-item marker={<icon name=check-circle color=success/>}>
+    Ready-to-cook vegetables
+  </list-item><list-item marker={<icon name=check-circle color=success/>}>
+    Bulk orders for restaurants
+  </list-item></list>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="about-card cta-card">
+
+<h2>Join the KrushiLink Movement</h2>
+
+<p>
+Whether you're a farmer looking to grow your reach or a customer searching for genuine organic produce,
+KrushiLink is built to connect both sides through trust, transparency, and technology.
+</p>
+
+<div class="cta-buttons">
+
+<a href="products.html" class="btn btn-outline">🥬 Explore Produce</a>
+
+<a href="farmer-register.html" class="btn btn-outline">👨‍🌾 Join as Farmer</a>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<a href="index.html" class="logo footer-logo">🌱 KrushiLink</a>
+<p>Organic From Farmers.</p>
+</div>
+
+<div>
+<h3>Shop</h3>
+<a href="products.html">Organic Produce</a>
+<a href="ready-to-cook.html">Ready-to-Cook</a>
+<a href="prebook.html">Pre-Book</a>
+</div>
+
+<div>
+<h3>Connect</h3>
+<a href="farmers.html">Farmers</a>
+<a href="chat.html">Chat</a>
+<a href="bulk-orders.html">Bulk Orders</a>
+</div>
+
+<div>
+<h3>Company</h3>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="farmer-register.html">Join as Farmer</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© 2026 KrushiLink • Founded by Devraj Kasar</p>
+</div>
+
+</div>
+
+</footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

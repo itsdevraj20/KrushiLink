@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact KrushiLink for help with organic produce, farmer registration, or bulk orders.">
+    <title>Contact | KrushiLink</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <style>
+        .contact-page { padding: 80px 0; background: #f7faf7; }
+        .contact-heading { max-width: 680px; margin-bottom: 40px; }
+        .contact-heading p { color: var(--text-light); margin-top: 10px; }
+        .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; }
+        .contact-info, .contact-form { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+        .contact-item { display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+        .contact-item:last-child { border-bottom: 0; }
+        .contact-icon { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border-radius: 12px; background: var(--primary-light); font-size: 1.35rem; }
+        .contact-item p { color: var(--text-light); font-size: .9rem; } .contact-item a { color: var(--primary); font-weight: 700; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }.form-group label { font-size: .84rem; font-weight: 700; }.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; }.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }.form-group textarea { min-height: 125px; resize: vertical; }
+        .form-note { margin-top: 13px; color: var(--text-light); font-size: .8rem; }
+        @media (max-width: 800px) { .contact-page { padding: 60px 0; }.contact-grid, .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="navbar"><div class="container navbar-inner"><a href="index.html" class="logo">🌱 KrushiLink</a><nav class="nav-links"><a href="index.html">Home</a><a href="products.html">Organic Produce</a><a href="farmers.html">Farmers</a><a href="prebook.html">Pre-Book</a><a href="ready-to-cook.html">Ready-to-Cook</a><a href="bulk-orders.html">Bulk Orders</a></nav><div class="nav-actions"><a href="chat.html" class="nav-icon" aria-label="Chat">💬</a><a href="cart.html" class="nav-icon" aria-label="Cart">🛒<span id="cartCount">0</span></a><a href="farmer-register.html" class="btn btn-primary btn-small">Join as Farmer</a></div><button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Open menu">☰</button></div></header>
+    <main class="contact-page"><div class="container"><div class="contact-heading"><span class="section-label">CONTACT KRUSHILINK</span><h1>How can we help?</h1><p>Ask about produce, farmer registration, pre-bookings, or bulk orders. We will point you in the right direction.</p></div><div class="contact-grid"><aside class="contact-info"><h2>Reach out</h2><div class="contact-item"><div class="contact-icon">💬</div><div><h3>Chat with a farmer</h3><p>For an existing request, continue the conversation in your chat.</p><a href="chat.html">Open chat →</a></div></div><div class="contact-item"><div class="contact-icon">📦</div><div><h3>Bulk requirements</h3><p>Restaurants and businesses can share their requirements directly.</p><a href="bulk-orders.html">Place a bulk request →</a></div></div><div class="contact-item"><div class="contact-icon">👨‍🌾</div><div><h3>Join as a farmer</h3><p>Create your farm profile and start listing produce.</p><a href="farmer-register.html">Register your farm →</a></div></div></aside><section class="contact-form"><h2>Send an enquiry</h2><form id="contactForm"><div class="form-row"><div class="form-group"><label for="contactName">Name *</label><input id="contactName" name="name" required autocomplete="name"></div><div class="form-group"><label for="contactEmail">Email *</label><input id="contactEmail" name="email" type="email" required autocomplete="email"></div></div><div class="form-group"><label for="contactTopic">What is this about? *</label><select id="contactTopic" name="topic" required><option value="">Select a topic</option><option>Buying produce</option><option>Farmer registration</option><option>Pre-booking a harvest</option><option>Bulk orders</option><option>Other</option></select></div><div class="form-group"><label for="contactMessage">Message *</label><textarea id="contactMessage" name="message" required></textarea></div><button class="btn btn-primary" type="submit">Send enquiry</button><p class="form-note">This static demo stores enquiries only in this browser; connect this form to a backend or email service before launch.</p></form></section></div></div></main>
+    <footer><div class="container"><div class="footer-grid"><div><a href="index.html" class="logo footer-logo">🌱 KrushiLink</a><p>Connecting people directly with organic farmers.</p></div><div><h3>Shop</h3><a href="products.html">Organic Produce</a><a href="ready-to-cook.html">Ready-to-Cook</a><a href="prebook.html">Pre-Book</a></div><div><h3>Connect</h3><a href="farmers.html">Farmers</a><a href="chat.html">Chat</a><a href="bulk-orders.html">Bulk Orders</a></div><div><h3>KrushiLink</h3><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="farmer-register.html">Join as Farmer</a></div></div><div class="footer-bottom"><p>© 2026 KrushiLink. Organic From Farmers.</p></div></div></footer>
+    <script src="JS/script.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            if (!this.checkValidity()) { this.reportValidity(); return; }
+            let enquiries = [];
+            try { enquiries = JSON.parse(localStorage.getItem('krushilinkContactEnquiries') || '[]'); } catch { enquiries = []; }
+            enquiries.push({ name: this.elements.name.value.trim(), email: this.elements.email.value.trim(), topic: this.elements.topic.value, message: this.elements.message.value.trim(), createdAt: new Date().toISOString() });
+            localStorage.setItem('krushilinkContactEnquiries', JSON.stringify(enquiries));
+            this.reset();
+            showNotification('Your enquiry has been saved. Thank you! 🌱');
+        });
+    </script>
+</body>
+</html>

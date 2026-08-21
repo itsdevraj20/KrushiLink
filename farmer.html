@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="View organic farmer profiles, produce, upcoming harvests and connect directly with farmers on KrushiLink.">
+
+    <title>Farmer Profile | KrushiLink</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <style>
+
+        /* =====================================================
+           FARMER PROFILE PAGE
+        ===================================================== */
+
+        .farmer-profile-hero {
+
+            padding: 55px 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8f5e9,
+                    #f7fff7
+                );
+
+        }
+
+
+        .farmer-profile-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                220px 1fr auto;
+
+            gap: 30px;
+
+            align-items: center;
+
+        }
+
+
+        .farmer-profile-avatar {
+
+            width: 190px;
+
+            height: 190px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: white;
+
+            border-radius: 50%;
+
+            border:
+                7px solid
+                rgba(255,255,255,0.8);
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.10);
+
+            font-size: 6rem;
+
+        }
+
+
+        .farmer-profile-info h1 {
+
+            margin:
+                5px 0 8px;
+
+            font-size:
+                clamp(
+                    2rem,
+                    5vw,
+                    3.2rem
+                );
+
+        }
+
+
+        .verified-badge {
+
+            display: inline-block;
+
+            padding:
+                6px 10px;
+
+            margin-left: 5px;
+
+            background:
+                var(--primary);
+
+            color: white;
+
+            border-radius: 20px;
+
+            font-size:
+                0.65rem;
+
+            vertical-align: middle;
+
+        }
+
+
+        .farmer-profile-location {
+
+            color:
+                var(--text-light);
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .farmer-rating-large {
+
+            display: flex;
+
+            gap: 8px;
+
+            align-items: center;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .farmer-rating-large strong {
+
+            color:
+                #d18b00;
+
+        }
+
+
+        .farmer-profile-bio {
+
+            max-width:
+                650px;
+
+            color:
+                var(--text-light);
+
+            line-height:
+                1.7;
+
+        }
+
+
+        .farmer-profile-actions {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+            min-width:
+                190px;
+
+        }
+
+
+        .farmer-profile-actions .btn {
+
+            width: 100%;
+
+        }
+
+
+        /* =====================================================
+           FARM STATS
+        ===================================================== */
+
+        .farmer-stats {
+
+            padding:
+                25px 0;
+
+            background:
+                white;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .farmer-stats-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap: 20px;
+
+        }
+
+
+        .farmer-stat {
+
+            text-align: center;
+
+            padding:
+                15px;
+
+            border-right:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .farmer-stat:last-child {
+
+            border-right:
+                none;
+
+        }
+
+
+        .farmer-stat strong {
+
+            display: block;
+
+            font-size:
+                1.5rem;
+
+            color:
+                var(--primary-dark);
+
+        }
+
+
+        .farmer-stat span {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.78rem;
+
+        }
+
+
+        /* =====================================================
+           PROFILE CONTENT
+        ===================================================== */
+
+        .farmer-content {
+
+            padding:
+                65px 0;
+
+        }
+
+
+        .farmer-content-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                2fr 1fr;
+
+            gap: 40px;
+
+            align-items: start;
+
+        }
+
+
+        .farmer-section-title {
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        .farmer-section-title h2 {
+
+            margin:
+                5px 0;
+
+        }
+
+
+        .farmer-section-title p {
+
+            color:
+                var(--text-light);
+
+        }
+
+
+        /* =====================================================
+           PRODUCE CARDS
+        ===================================================== */
+
+        .farmer-products-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap:
+                18px;
+
+        }
+
+
+        .farmer-product-card {
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding:
+                20px;
+
+            background:
+                white;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+
+        }
+
+
+        .farmer-product-card:hover {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .farmer-product-icon {
+
+            width:
+                65px;
+
+            height:
+                65px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                15px;
+
+            font-size:
+                2.5rem;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .farmer-product-card h3 {
+
+            margin-bottom:
+                5px;
+
+        }
+
+
+        .farmer-product-price {
+
+            color:
+                var(--primary-dark);
+
+            font-weight:
+                800;
+
+            margin-bottom:
+                10px;
+
+        }
+
+
+        .farmer-product-status {
+
+            display:
+                inline-block;
+
+            padding:
+                5px 9px;
+
+            background:
+                #eef8ee;
+
+            color:
+                var(--primary-dark);
+
+            border-radius:
+                20px;
+
+            font-size:
+                0.7rem;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .farmer-product-card .btn {
+
+            width:
+                100%;
+
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .farmer-side-card {
+
+            padding:
+                25px;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        .farmer-side-card h3 {
+
+            margin-bottom:
+                18px;
+
+        }
+
+
+        .farm-detail {
+
+            display:
+                flex;
+
+            gap:
+                12px;
+
+            margin-bottom:
+                15px;
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.85rem;
+
+        }
+
+
+        .farm-detail strong {
+
+            color:
+                var(--text);
+
+            display:
+                block;
+
+        }
+
+
+        /* =====================================================
+           UPCOMING HARVEST
+        ===================================================== */
+
+        .harvest-card {
+
+            padding:
+                18px;
+
+            margin-bottom:
+                12px;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                var(--radius-sm);
+
+        }
+
+
+        .harvest-card strong {
+
+            display:
+                block;
+
+            margin-bottom:
+                4px;
+
+        }
+
+
+        .harvest-card span {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.78rem;
+
+        }
+
+
+        /* =====================================================
+           BULK ORDER BOX
+        ===================================================== */
+
+        .bulk-box {
+
+            padding:
+                25px;
+
+            background:
+                #fff8e7;
+
+            border:
+                1px solid
+                #f2dfaa;
+
+            border-radius:
+                var(--radius);
+
+        }
+
+
+        .bulk-box h3 {
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .bulk-box p {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.85rem;
+
+            margin-bottom:
+                18px;
+
+        }
+
+
+        .bulk-box .btn {
+
+            width:
+                100%;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .farmer-profile-layout {
+
+                grid-template-columns:
+                    150px 1fr;
+
+            }
+
+
+            .farmer-profile-avatar {
+
+                width:
+                    140px;
+
+                height:
+                    140px;
+
+                font-size:
+                    4.5rem;
+
+            }
+
+
+            .farmer-profile-actions {
+
+                grid-column:
+                    1 / -1;
+
+                flex-direction:
+                    row;
+
+            }
+
+
+            .farmer-content-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .farmer-profile-layout {
+
+                grid-template-columns:
+                    1fr;
+
+                text-align:
+                    center;
+
+            }
+
+
+            .farmer-profile-avatar {
+
+                margin:
+                    0 auto;
+
+            }
+
+
+            .farmer-profile-actions {
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .farmer-stats-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .farmer-stat {
+
+                border-right:
+                    none;
+
+            }
+
+
+            .farmer-products-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container navbar-inner">
+
+
+        <a href="index.html"
+           class="logo">
+
+            🌱 KrushiLink
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Organic Produce
+            </a>
+
+            <a href="farmers.html"
+               class="active">
+
+                Farmers
+
+            </a>
+
+            <a href="prebook.html">
+                Pre-Book
+            </a>
+
+            <a href="ready-to-cook.html">
+                Ready-to-Cook
+            </a>
+
+            <a href="bulk-orders.html">
+                Bulk Orders
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+
+            <a href="chat.html"
+               class="nav-icon">
+
+                💬
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-icon">
+
+                🛒
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="farmer-register.html"
+               class="btn btn-primary btn-small">
+
+                Join as Farmer
+
+            </a>
+
+
+        </div>
+
+
+        <button class="menu-toggle"
+                onclick="toggleMenu()">
+
+            ☰
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     BREADCRUMB
+===================================================== -->
+
+<section class="page-header">
+
+    <div class="container">
+
+
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <span>/</span>
+
+            <a href="farmers.html">
+                Farmers
+            </a>
+
+            <span>/</span>
+
+            <span id="breadcrumbFarmer">
+                Farmer Profile
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FARMER PROFILE HERO
+===================================================== -->
+
+<section class="farmer-profile-hero">
+
+    <div class="container">
+
+
+        <div class="farmer-profile-layout">
+
+
+            <!-- AVATAR -->
+
+            <div class="farmer-profile-avatar"
+                 id="farmerAvatar">
+
+                👨‍🌾
+
+            </div>
+
+
+
+            <!-- INFORMATION -->
+
+            <div class="farmer-profile-info">
+
+
+                <span class="section-label">
+                    ORGANIC FARMER
+                </span>
+
+
+                <h1>
+
+                    <span id="farmerName">
+                        Green Valley Farm
+                    </span>
+
+                    <span class="verified-badge">
+                        ✓ VERIFIED
+                    </span>
+
+                </h1>
+
+
+                <p class="farmer-profile-location"
+                   id="farmerLocation">
+
+                    📍 Pune, Maharashtra
+
+                </p>
+
+
+                <div class="farmer-rating-large">
+
+                    ⭐
+
+                    <strong id="farmerRating">
+                        4.9
+                    </strong>
+
+                    <span>
+                        · Trusted by customers
+                    </span>
+
+                </div>
+
+
+                <p class="farmer-profile-bio"
+                   id="farmerBio">
+
+                    Green Valley Farm is an
+                    organic vegetable farm focused
+                    on supplying fresh seasonal
+                    produce directly to customers.
+
+                </p>
+
+
+            </div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="farmer-profile-actions">
+
+
+                <button
+                    class="btn btn-primary"
+                    onclick="contactFarmer()">
+
+                    💬 Contact Farmer
+
+                </button>
+
+
+                <button
+                    class="btn btn-outline"
+                    onclick="openBulkRequest()">
+
+                    📦 Bulk Requirement
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FARMER STATS
+===================================================== -->
+
+<section class="farmer-stats">
+
+    <div class="container">
+
+
+        <div class="farmer-stats-grid">
+
+
+            <div class="farmer-stat">
+
+                <strong id="farmYears">
+                    8+
+                </strong>
+
+                <span>
+                    Years Farming
+                </span>
+
+            </div>
+
+
+            <div class="farmer-stat">
+
+                <strong id="farmProduce">
+                    12+
+                </strong>
+
+                <span>
+                    Organic Produce
+                </span>
+
+            </div>
+
+
+            <div class="farmer-stat">
+
+                <strong id="farmCustomers">
+                    32
+                </strong>
+
+                <span>
+                    Customers
+                </span>
+
+            </div>
+
+
+            <div class="farmer-stat">
+
+                <strong>
+                    100%
+                </strong>
+
+                <span>
+                    Organic Focus
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<section class="farmer-content">
+
+    <div class="container">
+
+
+        <div class="farmer-content-grid">
+
+
+            <!-- =================================================
+                 LEFT SIDE
+            ================================================= -->
+
+            <div>
+
+
+                <!-- PRODUCE -->
+
+                <div class="farmer-section-title">
+
+                    <span class="section-label">
+                        AVAILABLE NOW
+                    </span>
+
+                    <h2>
+                        Organic Produce
+                    </h2>
+
+                    <p>
+                        Fresh produce currently
+                        available from this farm.
+                    </p>
+
+                </div>
+
+
+                <div class="farmer-products-grid"
+                     id="farmerProducts">
+
+
+                    <!-- PRODUCT 1 -->
+
+                    <div class="farmer-product-card">
+
+
+                        <div class="farmer-product-icon">
+                            🍅
+                        </div>
+
+
+                        <h3>
+                            Organic Tomatoes
+                        </h3>
+
+
+                        <div class="farmer-product-price">
+                            ₹40 / kg
+                        </div>
+
+
+                        <span class="farmer-product-status">
+                            ✓ Available
+                        </span>
+
+
+                        <a
+                            href="product.html?id=tomato"
+                            class="btn btn-outline btn-small">
+
+                            View Product →
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <!-- PRODUCT 2 -->
+
+                    <div class="farmer-product-card">
+
+
+                        <div class="farmer-product-icon">
+                            🥕
+                        </div>
+
+
+                        <h3>
+                            Organic Carrots
+                        </h3>
+
+
+                        <div class="farmer-product-price">
+                            ₹50 / kg
+                        </div>
+
+
+                        <span class="farmer-product-status">
+                            ✓ Available
+                        </span>
+
+
+                        <a
+                            href="product.html?id=carrot"
+                            class="btn btn-outline btn-small">
+
+                            View Product →
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <!-- PRODUCT 3 -->
+
+                    <div class="farmer-product-card">
+
+
+                        <div class="farmer-product-icon">
+                            🫑
+                        </div>
+
+
+                        <h3>
+                            Organic Capsicum
+                        </h3>
+
+
+                        <div class="farmer-product-price">
+                            ₹70 / kg
+                        </div>
+
+
+                        <span class="farmer-product-status">
+                            ✓ Available
+                        </span>
+
+
+                        <a
+                            href="product.html?id=capsicum"
+                            class="btn btn-outline btn-small">
+
+                            View Product →
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <!-- PRODUCT 4 -->
+
+                    <div class="farmer-product-card">
+
+
+                        <div class="farmer-product-icon">
+                            🔪
+                        </div>
+
+
+                        <h3>
+                            Ready-to-Cook Mix
+                        </h3>
+
+
+                        <div class="farmer-product-price">
+                            From ₹80
+                        </div>
+
+
+                        <span class="farmer-product-status">
+                            ✓ Pre-Cut Available
+                        </span>
+
+
+                        <a
+                            href="ready-to-cook.html"
+                            class="btn btn-outline btn-small">
+
+                            View Options →
+
+                        </a>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     UPCOMING HARVEST
+                ================================================= -->
+
+                <div
+                    class="farmer-section-title"
+                    style="margin-top: 55px;">
+
+                    <span class="section-label">
+                        COMING SOON
+                    </span>
+
+                    <h2>
+                        Upcoming Harvest
+                    </h2>
+
+                    <p>
+                        Customers can pre-book
+                        upcoming organic produce.
+                    </p>
+
+                </div>
+
+
+                <div class="farmer-products-grid">
+
+
+                    <div class="harvest-card">
+
+                        <strong>
+                            🥦 Organic Broccoli
+                        </strong>
+
+                        <span>
+                            Expected harvest:
+                            28 August 2026
+                        </span>
+
+                    </div>
+
+
+                    <div class="harvest-card">
+
+                        <strong>
+                            🥬 Fresh Spinach
+                        </strong>
+
+                        <span>
+                            Expected harvest:
+                            25 August 2026
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <a
+                    href="prebook.html"
+                    class="btn btn-primary"
+                    style="margin-top: 15px;">
+
+                    📅 View Pre-Booking Options →
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 RIGHT SIDEBAR
+            ================================================= -->
+
+            <aside>
+
+
+                <!-- FARM DETAILS -->
+
+                <div class="farmer-side-card">
+
+
+                    <h3>
+                        🌱 Farm Details
+                    </h3>
+
+
+                    <div class="farm-detail">
+
+                        <span>📍</span>
+
+                        <div>
+
+                            <strong>
+                                Location
+                            </strong>
+
+                            <span id="farmLocation">
+                                Pune, Maharashtra
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="farm-detail">
+
+                        <span>🌾</span>
+
+                        <div>
+
+                            <strong>
+                                Farm Type
+                            </strong>
+
+                            <span>
+                                Organic Farming
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="farm-detail">
+
+                        <span>🥬</span>
+
+                        <div>
+
+                            <strong>
+                                Main Produce
+                            </strong>
+
+                            <span>
+                                Vegetables & Fruits
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="farm-detail">
+
+                        <span>🔪</span>
+
+                        <div>
+
+                            <strong>
+                                Ready-to-Cook
+                            </strong>
+
+                            <span>
+                                Available
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- BULK ORDER -->
+
+                <div class="bulk-box">
+
+
+                    <h3>
+                        📦 Buying in Bulk?
+                    </h3>
+
+
+                    <p>
+
+                        Restaurants, hotels and
+                        businesses can directly
+                        discuss quantity, pricing
+                        and delivery with this farmer.
+
+                    </p>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="openBulkRequest()">
+
+                        Send Bulk Requirement
+
+                    </button>
+
+
+                </div>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <a href="index.html"
+                   class="logo footer-logo">
+
+                    🌱 KrushiLink
+
+                </a>
+
+
+                <p>
+                    Connecting customers
+                    directly with organic
+                    farmers.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="products.html">
+                    Organic Produce
+                </a>
+
+                <a href="ready-to-cook.html">
+                    Ready-to-Cook
+                </a>
+
+                <a href="prebook.html">
+                    Pre-Book
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Connect
+                </h3>
+
+                <a href="farmers.html">
+                    Farmers
+                </a>
+
+                <a href="chat.html">
+                    Chat
+                </a>
+
+                <a href="bulk-orders.html">
+                    Bulk Orders
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    KrushiLink
+                </h3>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="farmer-register.html">
+                    Join as Farmer
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 KrushiLink.
+                Organic From Farmers.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     GLOBAL SCRIPT
+===================================================== -->
+
+<script src="js/script.js"></script>
+
+
+
+<!-- =====================================================
+     FARMER PROFILE SCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   FARMER DATABASE
+===================================================== */
+
+const farmerDatabase = {
+
+
+    "green-valley": {
+
+        name:
+            "Green Valley Farm",
+
+        avatar:
+            "👨‍🌾",
+
+        location:
+            "Pune, Maharashtra",
+
+        rating:
+            "4.9",
+
+        years:
+            "8+",
+
+        produce:
+            "12+",
+
+        customers:
+            "32",
+
+        bio:
+            "Green Valley Farm is an organic vegetable farm focused on supplying fresh seasonal produce directly to customers. The farm also provides selected ready-to-cook vegetables.",
+
+        products: [
+            "tomato",
+            "carrot",
+            "capsicum"
+        ]
+
+    },
+
+
+    "sunrise": {
+
+        name:
+            "Sunrise Organic Farm",
+
+        avatar:
+            "👩‍🌾",
+
+        location:
+            "Lonavala, Maharashtra",
+
+        rating:
+            "4.8",
+
+        years:
+            "6+",
+
+        produce:
+            "15+",
+
+        customers:
+            "27",
+
+        bio:
+            "Sunrise Organic Farm is a family-run farm producing seasonal vegetables and naturally grown fruits while focusing on direct customer connections.",
+
+        products: [
+            "carrot",
+            "orange"
+        ]
+
+    },
+
+
+    "fresh-roots": {
+
+        name:
+            "Fresh Roots Farm",
+
+        avatar:
+            "👨‍🌾",
+
+        location:
+            "Khandala, Maharashtra",
+
+        rating:
+            "4.9",
+
+        years:
+            "10+",
+
+        produce:
+            "18+",
+
+        customers:
+            "41",
+
+        bio:
+            "Fresh Roots Farm specializes in fresh organic leafy vegetables and farm produce, with selected vegetables also available in ready-to-cook form.",
+
+        products: [
+            "spinach",
+            "broccoli"
+        ]
+
+    },
+
+
+    "hill-harvest": {
+
+        name:
+            "Hill Harvest Farm",
+
+        avatar:
+            "👨‍🌾",
+
+        location:
+            "Mahabaleshwar, Maharashtra",
+
+        rating:
+            "4.7",
+
+        years:
+            "7+",
+
+        produce:
+            "10+",
+
+        customers:
+            "19",
+
+        bio:
+            "Hill Harvest Farm focuses on naturally grown seasonal organic fruits sourced directly from the farm.",
+
+        products: [
+            "apple",
+            "banana"
+        ]
+
+    }
+
+};
+
+
+
+/* =====================================================
+   GET FARMER ID
+===================================================== */
+
+const farmerParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const farmerId =
+    farmerParams.get("id")
+    || "green-valley";
+
+
+const farmer =
+    farmerDatabase[farmerId]
+    || farmerDatabase["green-valley"];
+
+
+
+/* =====================================================
+   DISPLAY FARMER
+===================================================== */
+
+document.title =
+    `${farmer.name} | KrushiLink`;
+
+
+document.getElementById(
+    "farmerName"
+).textContent =
+    farmer.name;
+
+
+document.getElementById(
+    "farmerAvatar"
+).textContent =
+    farmer.avatar;
+
+
+document.getElementById(
+    "farmerLocation"
+).textContent =
+    `📍 ${farmer.location}`;
+
+
+document.getElementById(
+    "farmLocation"
+).textContent =
+    farmer.location;
+
+
+document.getElementById(
+    "farmerRating"
+).textContent =
+    farmer.rating;
+
+
+document.getElementById(
+    "farmYears"
+).textContent =
+    farmer.years;
+
+
+document.getElementById(
+    "farmProduce"
+).textContent =
+    farmer.produce;
+
+
+document.getElementById(
+    "farmCustomers"
+).textContent =
+    farmer.customers;
+
+
+document.getElementById(
+    "farmerBio"
+).textContent =
+    farmer.bio;
+
+
+document.getElementById(
+    "breadcrumbFarmer"
+).textContent =
+    farmer.name;
+
+
+
+/* =====================================================
+   CONTACT FARMER
+===================================================== */
+
+function contactFarmer() {
+
+    localStorage.setItem(
+        "selectedFarmer",
+        farmer.name
+    );
+
+
+    window.location.href =
+        `chat.html?farmer=${farmerId}`;
+
+}
+
+
+
+/* =====================================================
+   BULK REQUIREMENT
+===================================================== */
+
+function openBulkRequest() {
+
+    localStorage.setItem(
+        "selectedFarmer",
+        farmer.name
+    );
+
+
+    window.location.href =
+        `bulk-orders.html?farmer=${farmerId}`;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

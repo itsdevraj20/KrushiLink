@@ -1,0 +1,2752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Buy organic vegetables and fruits in bulk directly from farmers through KrushiLink.">
+
+    <title>Bulk Orders | KrushiLink</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+
+    <style>
+
+        /* =====================================================
+           BULK HERO
+        ===================================================== */
+
+        .bulk-hero {
+
+            padding: 70px 0;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #e8f5e9,
+                    #fff9e8
+                );
+
+        }
+
+
+        .bulk-hero-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.15fr 0.85fr;
+
+            gap: 50px;
+
+            align-items:
+                center;
+
+        }
+
+
+        .bulk-hero h1 {
+
+            font-size:
+                clamp(
+                    2.3rem,
+                    5vw,
+                    3.8rem
+                );
+
+            margin:
+                10px 0 18px;
+
+        }
+
+
+        .bulk-hero p {
+
+            max-width:
+                680px;
+
+            color:
+                var(--text-light);
+
+            line-height:
+                1.7;
+
+        }
+
+
+        .bulk-hero-actions {
+
+            display:
+                flex;
+
+            gap:
+                12px;
+
+            flex-wrap:
+                wrap;
+
+            margin-top:
+                25px;
+
+        }
+
+
+        .bulk-visual {
+
+            min-height:
+                330px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.75
+                );
+
+            border-radius:
+                35px;
+
+            font-size:
+                8rem;
+
+            box-shadow:
+                0 15px 45px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.08
+                );
+
+        }
+
+
+        /* =====================================================
+           BUSINESS TYPES
+        ===================================================== */
+
+        .business-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    5,
+                    1fr
+                );
+
+            gap:
+                15px;
+
+            margin-top:
+                35px;
+
+        }
+
+
+        .business-card {
+
+            padding:
+                20px 12px;
+
+            text-align:
+                center;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            cursor:
+                pointer;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .business-card:hover,
+        .business-card.selected {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                var(--primary);
+
+            background:
+                var(--primary-light);
+
+        }
+
+
+        .business-icon {
+
+            font-size:
+                2rem;
+
+            margin-bottom:
+                8px;
+
+        }
+
+
+        .business-card strong {
+
+            display:
+                block;
+
+            font-size:
+                0.8rem;
+
+        }
+
+
+        /* =====================================================
+           HOW BULK WORKS
+        ===================================================== */
+
+        .bulk-steps {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:
+                20px;
+
+            margin-top:
+                35px;
+
+        }
+
+
+        .bulk-step {
+
+            padding:
+                25px;
+
+            text-align:
+                center;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            position:
+                relative;
+
+        }
+
+
+        .bulk-step-number {
+
+            width:
+                42px;
+
+            height:
+                42px;
+
+            margin:
+                0 auto 15px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--primary);
+
+            color:
+                white;
+
+            border-radius:
+                50%;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .bulk-step p {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.76rem;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        /* =====================================================
+           REQUIREMENT FORM
+        ===================================================== */
+
+        .bulk-form-section {
+
+            background:
+                #f7faf7;
+
+        }
+
+
+        .bulk-form-wrapper {
+
+            max-width:
+                950px;
+
+            margin:
+                auto;
+
+            background:
+                white;
+
+            padding:
+                40px;
+
+            border-radius:
+                25px;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .bulk-form-header {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        .bulk-form-header p {
+
+            max-width:
+                650px;
+
+            margin:
+                8px auto 0;
+
+            color:
+                var(--text-light);
+
+        }
+
+
+        .bulk-form-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                18px;
+
+        }
+
+
+        .bulk-form-group {
+
+            margin-bottom:
+                5px;
+
+        }
+
+
+        .bulk-form-group.full {
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .bulk-form-group label {
+
+            display:
+                block;
+
+            font-size:
+                0.8rem;
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                7px;
+
+        }
+
+
+        .bulk-form-group input,
+        .bulk-form-group select,
+        .bulk-form-group textarea {
+
+            width:
+                100%;
+
+            padding:
+                12px 13px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-sm);
+
+            outline:
+                none;
+
+            font-family:
+                inherit;
+
+        }
+
+
+        .bulk-form-group textarea {
+
+            min-height:
+                110px;
+
+            resize:
+                vertical;
+
+        }
+
+
+        .bulk-form-group input:focus,
+        .bulk-form-group select:focus,
+        .bulk-form-group textarea:focus {
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        .bulk-check-row {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                10px;
+
+        }
+
+
+        .bulk-check {
+
+            padding:
+                9px 13px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                20px;
+
+            background:
+                white;
+
+            cursor:
+                pointer;
+
+            font-size:
+                0.75rem;
+
+        }
+
+
+        .bulk-check.selected {
+
+            background:
+                var(--primary-light);
+
+            border-color:
+                var(--primary);
+
+            color:
+                var(--primary-dark);
+
+            font-weight:
+                700;
+
+        }
+
+
+        .bulk-form-submit {
+
+            margin-top:
+                25px;
+
+            text-align:
+                center;
+
+        }
+
+
+        .bulk-form-submit .btn {
+
+            min-width:
+                250px;
+
+        }
+
+
+        /* =====================================================
+           FEATURED FARMERS
+        ===================================================== */
+
+        .bulk-farmer-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:
+                22px;
+
+            margin-top:
+                30px;
+
+        }
+
+
+        .bulk-farmer-card {
+
+            padding:
+                24px;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+        }
+
+
+        .bulk-farmer-top {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                14px;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .bulk-farmer-avatar {
+
+            width:
+                55px;
+
+            height:
+                55px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                50%;
+
+            font-size:
+                1.8rem;
+
+        }
+
+
+        .bulk-farmer-name {
+
+            font-weight:
+                800;
+
+        }
+
+
+        .bulk-farmer-location {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.7rem;
+
+        }
+
+
+        .bulk-farmer-products {
+
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                6px;
+
+            margin-bottom:
+                18px;
+
+        }
+
+
+        .bulk-product-tag {
+
+            padding:
+                5px 8px;
+
+            background:
+                #f4f7f4;
+
+            border-radius:
+                15px;
+
+            font-size:
+                0.65rem;
+
+            color:
+                var(--text-light);
+
+        }
+
+
+        /* =====================================================
+           FAQ
+        ===================================================== */
+
+        .bulk-faq {
+
+            max-width:
+                850px;
+
+            margin:
+                35px auto 0;
+
+        }
+
+
+        .faq-item {
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .faq-question {
+
+            width:
+                100%;
+
+            padding:
+                18px 0;
+
+            border:
+                none;
+
+            background:
+                none;
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            text-align:
+                left;
+
+            font-family:
+                inherit;
+
+            font-weight:
+                700;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .faq-answer {
+
+            display:
+                none;
+
+            padding:
+                0 0 18px;
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.82rem;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        .faq-item.open .faq-answer {
+
+            display:
+                block;
+
+        }
+
+
+        .faq-item.open .faq-plus {
+
+            transform:
+                rotate(45deg);
+
+        }
+
+
+        .faq-plus {
+
+            transition:
+                0.2s ease;
+
+            font-size:
+                1.3rem;
+
+        }
+
+
+        /* =====================================================
+           SUCCESS MESSAGE
+        ===================================================== */
+
+        .bulk-success {
+
+            display:
+                none;
+
+            padding:
+                25px;
+
+            margin-top:
+                25px;
+
+            background:
+                var(--primary-light);
+
+            border:
+                1px solid
+                #b7dcb7;
+
+            border-radius:
+                var(--radius);
+
+            text-align:
+                center;
+
+        }
+
+
+        .bulk-success.show {
+
+            display:
+                block;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1000px) {
+
+            .business-grid {
+
+                grid-template-columns:
+                    repeat(
+                        3,
+                        1fr
+                    );
+
+            }
+
+
+            .bulk-steps {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .bulk-farmer-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .bulk-hero-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .bulk-visual {
+
+                min-height:
+                    250px;
+
+            }
+
+
+            .bulk-form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .bulk-form-group.full {
+
+                grid-column:
+                    auto;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .business-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+            }
+
+
+            .bulk-steps {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .bulk-farmer-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .bulk-form-wrapper {
+
+                padding:
+                    25px 18px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container navbar-inner">
+
+
+        <a href="index.html"
+           class="logo">
+
+            🌱 KrushiLink
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Organic Produce
+            </a>
+
+            <a href="farmers.html">
+                Farmers
+            </a>
+
+            <a href="prebook.html">
+                Pre-Book
+            </a>
+
+            <a href="ready-to-cook.html">
+                Ready-to-Cook
+            </a>
+
+            <a href="bulk-orders.html"
+               class="active">
+
+                Bulk Orders
+
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+
+            <a href="chat.html"
+               class="nav-icon">
+
+                💬
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-icon">
+
+                🛒
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="farmer-register.html"
+               class="btn btn-primary btn-small">
+
+                Join as Farmer
+
+            </a>
+
+
+        </div>
+
+
+        <button
+            class="menu-toggle"
+            onclick="toggleMenu()">
+
+            ☰
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="bulk-hero">
+
+    <div class="container">
+
+
+        <div class="bulk-hero-grid">
+
+
+            <div>
+
+
+                <span class="section-label">
+
+                    📦 BULK & BUSINESS ORDERS
+
+                </span>
+
+
+                <h1>
+
+                    Source Organic Produce
+                    Directly From Farmers.
+
+                </h1>
+
+
+                <p>
+
+                    Restaurants, hotels, caterers,
+                    messes and other businesses can
+                    find farmers, share their quantity
+                    requirements and discuss pricing
+                    and delivery directly.
+
+                </p>
+
+
+                <div class="bulk-hero-actions">
+
+
+                    <a
+                        href="#bulkRequirement"
+                        class="btn btn-primary">
+
+                        📦 Send Requirement
+
+                    </a>
+
+
+                    <a
+                        href="farmers.html"
+                        class="btn btn-outline">
+
+                        👨‍🌾 Find Farmers
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="bulk-visual">
+
+                👨‍🍳🥬📦
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BUSINESS TYPES
+===================================================== -->
+
+<section class="section">
+
+    <div class="container">
+
+
+        <div class="section-heading"
+             style="text-align:center;">
+
+            <span class="section-label">
+
+                FOR BUSINESSES
+
+            </span>
+
+
+            <h2>
+
+                Who Can Use KrushiLink?
+
+            </h2>
+
+
+            <p>
+
+                Whether you need daily vegetables
+                or a large seasonal order, connect
+                directly with suitable farmers.
+
+            </p>
+
+        </div>
+
+
+        <div class="business-grid">
+
+
+            <div
+                class="business-card"
+                onclick="selectBusiness('Restaurant', this)">
+
+                <div class="business-icon">
+                    🍽️
+                </div>
+
+                <strong>
+                    Restaurants
+                </strong>
+
+            </div>
+
+
+            <div
+                class="business-card"
+                onclick="selectBusiness('Hotel', this)">
+
+                <div class="business-icon">
+                    🏨
+                </div>
+
+                <strong>
+                    Hotels
+                </strong>
+
+            </div>
+
+
+            <div
+                class="business-card"
+                onclick="selectBusiness('Caterer', this)">
+
+                <div class="business-icon">
+                    👨‍🍳
+                </div>
+
+                <strong>
+                    Caterers
+                </strong>
+
+            </div>
+
+
+            <div
+                class="business-card"
+                onclick="selectBusiness('Mess / Canteen', this)">
+
+                <div class="business-icon">
+                    🍱
+                </div>
+
+                <strong>
+                    Mess / Canteen
+                </strong>
+
+            </div>
+
+
+            <div
+                class="business-card"
+                onclick="selectBusiness('Retailer', this)">
+
+                <div class="business-icon">
+                    🏪
+                </div>
+
+                <strong>
+                    Retailers
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="section"
+         style="background:#f7faf7;">
+
+    <div class="container">
+
+
+        <div class="section-heading"
+             style="text-align:center;">
+
+            <span class="section-label">
+                SIMPLE PROCESS
+            </span>
+
+            <h2>
+                Bulk Buying Made Direct
+            </h2>
+
+        </div>
+
+
+        <div class="bulk-steps">
+
+
+            <div class="bulk-step">
+
+                <div class="bulk-step-number">
+                    1
+                </div>
+
+                <h3>
+                    Share Requirement
+                </h3>
+
+                <p>
+
+                    Tell us what produce you
+                    need, quantity and preferred
+                    delivery schedule.
+
+                </p>
+
+            </div>
+
+
+            <div class="bulk-step">
+
+                <div class="bulk-step-number">
+                    2
+                </div>
+
+                <h3>
+                    Find Farmers
+                </h3>
+
+                <p>
+
+                    Discover farmers who grow
+                    the required organic produce.
+
+                </p>
+
+            </div>
+
+
+            <div class="bulk-step">
+
+                <div class="bulk-step-number">
+                    3
+                </div>
+
+                <h3>
+                    Discuss Details
+                </h3>
+
+                <p>
+
+                    Customer and farmer can
+                    discuss quantity, pricing
+                    and delivery.
+
+                </p>
+
+            </div>
+
+
+            <div class="bulk-step">
+
+                <div class="bulk-step-number">
+                    4
+                </div>
+
+                <h3>
+                    Buy Direct
+                </h3>
+
+                <p>
+
+                    Finalize the arrangement
+                    directly with the farmer.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BULK REQUIREMENT FORM
+===================================================== -->
+
+<section class="section bulk-form-section"
+         id="bulkRequirement">
+
+    <div class="container">
+
+
+        <div class="bulk-form-wrapper">
+
+
+            <div class="bulk-form-header">
+
+
+                <span class="section-label">
+
+                    SEND REQUIREMENT
+
+                </span>
+
+
+                <h2>
+
+                    Tell Farmers What You Need
+
+                </h2>
+
+
+                <p>
+
+                    Submit your requirement and
+                    use KrushiLink to connect with
+                    suitable farmers.
+
+                </p>
+
+
+            </div>
+
+
+
+            <form
+                id="bulkForm"
+                onsubmit="submitBulkRequirement(event)">
+
+
+                <div class="bulk-form-grid">
+
+
+                    <!-- BUSINESS TYPE -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="businessType">
+
+                            Business Type
+
+                        </label>
+
+
+                        <select
+                            id="businessType"
+                            required>
+
+                            <option value="">
+                                Select business type
+                            </option>
+
+                            <option>
+                                Restaurant
+                            </option>
+
+                            <option>
+                                Hotel
+                            </option>
+
+                            <option>
+                                Caterer
+                            </option>
+
+                            <option>
+                                Mess / Canteen
+                            </option>
+
+                            <option>
+                                Retailer
+                            </option>
+
+                            <option>
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- BUSINESS NAME -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="businessName">
+
+                            Business Name
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="businessName"
+                            placeholder="Your business name"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- CONTACT -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="bulkContact">
+
+                            Contact Number
+
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="bulkContact"
+                            placeholder="Your contact number"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- EMAIL -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="bulkEmail">
+
+                            Email
+
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="bulkEmail"
+                            placeholder="business@example.com">
+
+                    </div>
+
+
+
+                    <!-- PRODUCTS -->
+
+                    <div class="bulk-form-group full">
+
+                        <label>
+
+                            Products Required
+
+                        </label>
+
+
+                        <div class="bulk-check-row">
+
+
+                            <button
+                                type="button"
+                                class="bulk-check"
+                                onclick="toggleProduct(this, 'Vegetables')">
+
+                                🥬 Vegetables
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="bulk-check"
+                                onclick="toggleProduct(this, 'Fruits')">
+
+                                🍎 Fruits
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="bulk-check"
+                                onclick="toggleProduct(this, 'Ready-to-Cook')">
+
+                                🔪 Ready-to-Cook
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="bulk-check"
+                                onclick="toggleProduct(this, 'Seasonal Produce')">
+
+                                🌱 Seasonal
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="bulkQuantity">
+
+                            Approximate Quantity
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="bulkQuantity"
+                            placeholder="Example: 100 kg/week"
+                            required>
+
+                    </div>
+
+
+
+                    <!-- FREQUENCY -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="bulkFrequency">
+
+                            Requirement Frequency
+
+                        </label>
+
+
+                        <select
+                            id="bulkFrequency"
+                            required>
+
+                            <option value="">
+                                Select frequency
+                            </option>
+
+                            <option>
+                                One-time
+                            </option>
+
+                            <option>
+                                Daily
+                            </option>
+
+                            <option>
+                                Weekly
+                            </option>
+
+                            <option>
+                                Monthly
+                            </option>
+
+                            <option>
+                                Seasonal
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- DELIVERY -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="bulkDelivery">
+
+                            Preferred Delivery
+
+                        </label>
+
+
+                        <select
+                            id="bulkDelivery">
+
+                            <option value="">
+                                Select preference
+                            </option>
+
+                            <option>
+                                Farmer Delivery
+                            </option>
+
+                            <option>
+                                Customer Pickup
+                            </option>
+
+                            <option>
+                                Discuss With Farmer
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- LOCATION -->
+
+                    <div class="bulk-form-group">
+
+                        <label for="bulkLocation">
+
+                            Delivery Location
+
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="bulkLocation"
+                            placeholder="City / Area">
+
+                    </div>
+
+
+
+                    <!-- MESSAGE -->
+
+                    <div class="bulk-form-group full">
+
+                        <label for="bulkMessage">
+
+                            Additional Requirements
+
+                        </label>
+
+
+                        <textarea
+                            id="bulkMessage"
+                            placeholder="Tell farmers about your quality, packaging, cutting or delivery requirements...">
+                        </textarea>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="bulk-form-submit">
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary">
+
+                        📦 Submit Bulk Requirement
+
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+
+            <div
+                class="bulk-success"
+                id="bulkSuccess">
+
+
+                <div style="font-size:2.5rem;">
+                    🌱
+                </div>
+
+
+                <h3>
+                    Requirement Submitted!
+                </h3>
+
+
+                <p>
+
+                    Your bulk requirement has been
+                    saved. You can now connect with
+                    suitable farmers and discuss
+                    pricing, quantity and delivery.
+
+                </p>
+
+
+                <div style="margin-top:15px;">
+
+                    <a
+                        href="farmers.html"
+                        class="btn btn-primary btn-small">
+
+                        Find Farmers
+
+                    </a>
+
+
+                    <a
+                        href="chat.html"
+                        class="btn btn-outline btn-small">
+
+                        💬 Open Chat
+
+                    </a>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FARMERS FOR BULK BUYERS
+===================================================== -->
+
+<section class="section">
+
+    <div class="container">
+
+
+        <div class="section-heading">
+
+
+            <span class="section-label">
+
+                FARMER NETWORK
+
+            </span>
+
+
+            <h2>
+
+                Farmers You Can Connect With
+
+            </h2>
+
+
+            <p>
+
+                Browse farmers and discuss your
+                requirements directly.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="bulk-farmer-grid">
+
+
+            <!-- FARMER 1 -->
+
+            <div class="bulk-farmer-card">
+
+
+                <div class="bulk-farmer-top">
+
+
+                    <div class="bulk-farmer-avatar">
+                        👨‍🌾
+                    </div>
+
+
+                    <div>
+
+                        <div class="bulk-farmer-name">
+                            Fresh Roots Farm
+                        </div>
+
+                        <div class="bulk-farmer-location">
+                            📍 Maharashtra
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="bulk-farmer-products">
+
+                    <span class="bulk-product-tag">
+                        🥦 Broccoli
+                    </span>
+
+                    <span class="bulk-product-tag">
+                        🥬 Spinach
+                    </span>
+
+                    <span class="bulk-product-tag">
+                        🥕 Carrot
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="farmer.html?id=fresh-roots"
+                    class="btn btn-outline btn-small"
+                    style="width:100%;">
+
+                    View Farmer
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- FARMER 2 -->
+
+            <div class="bulk-farmer-card">
+
+
+                <div class="bulk-farmer-top">
+
+
+                    <div class="bulk-farmer-avatar">
+                        👩‍🌾
+                    </div>
+
+
+                    <div>
+
+                        <div class="bulk-farmer-name">
+                            Sunrise Organic Farm
+                        </div>
+
+                        <div class="bulk-farmer-location">
+                            📍 Maharashtra
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="bulk-farmer-products">
+
+                    <span class="bulk-product-tag">
+                        🥭 Mango
+                    </span>
+
+                    <span class="bulk-product-tag">
+                        🥗 Mixed Veg
+                    </span>
+
+                    <span class="bulk-product-tag">
+                        🍎 Fruits
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="farmer.html?id=sunrise"
+                    class="btn btn-outline btn-small"
+                    style="width:100%;">
+
+                    View Farmer
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- FARMER 3 -->
+
+            <div class="bulk-farmer-card">
+
+
+                <div class="bulk-farmer-top">
+
+
+                    <div class="bulk-farmer-avatar">
+                        👨‍🌾
+                    </div>
+
+
+                    <div>
+
+                        <div class="bulk-farmer-name">
+                            Green Valley Farm
+                        </div>
+
+                        <div class="bulk-farmer-location">
+                            📍 Maharashtra
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="bulk-farmer-products">
+
+                    <span class="bulk-product-tag">
+                        🥔 Potato
+                    </span>
+
+                    <span class="bulk-product-tag">
+                        🥕 Carrot
+                    </span>
+
+                    <span class="bulk-product-tag">
+                        🥦 Cauliflower
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="farmer.html?id=green-valley"
+                    class="btn btn-outline btn-small"
+                    style="width:100%;">
+
+                    View Farmer
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+<section class="section"
+         style="background:#f7faf7;">
+
+    <div class="container">
+
+
+        <div class="section-heading"
+             style="text-align:center;">
+
+            <span class="section-label">
+                BULK BUYING
+            </span>
+
+            <h2>
+                Frequently Asked Questions
+            </h2>
+
+        </div>
+
+
+        <div class="bulk-faq">
+
+
+            <div class="faq-item">
+
+
+                <button
+                    class="faq-question"
+                    onclick="toggleFAQ(this)">
+
+                    Can I negotiate pricing with farmers?
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Yes. KrushiLink is designed to
+                    connect buyers and farmers directly.
+                    Bulk buyers can discuss quantity,
+                    pricing and delivery arrangements
+                    directly with the farmer.
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+
+                <button
+                    class="faq-question"
+                    onclick="toggleFAQ(this)">
+
+                    Can I order ready-to-cook vegetables
+                    in bulk?
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Yes. You can mention your
+                    ready-to-cook requirements in the
+                    bulk request form and discuss the
+                    required preparation with farmers.
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+
+                <button
+                    class="faq-question"
+                    onclick="toggleFAQ(this)">
+
+                    Does KrushiLink deliver the order?
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Delivery arrangements can be
+                    discussed directly between the
+                    customer and farmer. Depending on
+                    the arrangement, the farmer may
+                    deliver or the customer may arrange
+                    pickup.
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="faq-item">
+
+
+                <button
+                    class="faq-question"
+                    onclick="toggleFAQ(this)">
+
+                    Can restaurants contact farmers
+                    directly?
+
+                    <span class="faq-plus">
+                        +
+                    </span>
+
+                </button>
+
+
+                <div class="faq-answer">
+
+                    Yes. Direct communication is one
+                    of the core features of KrushiLink.
+                    Buyers can find farmers and use
+                    the platform's communication
+                    features to discuss their needs.
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <a href="index.html"
+                   class="logo footer-logo">
+
+                    🌱 KrushiLink
+
+                </a>
+
+
+                <p>
+
+                    Connecting customers
+                    directly with organic
+                    farmers.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="products.html">
+                    Organic Produce
+                </a>
+
+                <a href="ready-to-cook.html">
+                    Ready-to-Cook
+                </a>
+
+                <a href="prebook.html">
+                    Pre-Book
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Connect
+                </h3>
+
+                <a href="farmers.html">
+                    Farmers
+                </a>
+
+                <a href="chat.html">
+                    Chat
+                </a>
+
+                <a href="bulk-orders.html">
+                    Bulk Orders
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    KrushiLink
+                </h3>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="farmer-register.html">
+                    Join as Farmer
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 KrushiLink.
+                Organic From Farmers.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     GLOBAL SCRIPT
+===================================================== -->
+
+<script src="js/script.js"></script>
+
+
+
+<!-- =====================================================
+     BULK PAGE SCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   SELECT BUSINESS TYPE
+===================================================== */
+
+function selectBusiness(
+    business,
+    element
+) {
+
+
+    document
+        .querySelectorAll(
+            ".business-card"
+        )
+        .forEach(
+            function(card) {
+
+                card.classList.remove(
+                    "selected"
+                );
+
+            }
+        );
+
+
+    element.classList.add(
+        "selected"
+    );
+
+
+    const select =
+        document.getElementById(
+            "businessType"
+        );
+
+
+    if (select) {
+
+        select.value =
+            business;
+
+    }
+
+
+    document
+        .getElementById(
+            "bulkRequirement"
+        )
+        .scrollIntoView({
+
+            behavior:
+                "smooth"
+
+        });
+
+}
+
+
+
+/* =====================================================
+   SELECT PRODUCTS
+===================================================== */
+
+let selectedBulkProducts = [];
+
+
+function toggleProduct(
+    button,
+    product
+) {
+
+
+    button.classList.toggle(
+        "selected"
+    );
+
+
+    if (
+        button.classList.contains(
+            "selected"
+        )
+    ) {
+
+
+        if (
+            !selectedBulkProducts.includes(
+                product
+            )
+        ) {
+
+            selectedBulkProducts.push(
+                product
+            );
+
+        }
+
+
+    } else {
+
+
+        selectedBulkProducts =
+            selectedBulkProducts.filter(
+                function(item) {
+
+                    return item !==
+                        product;
+
+                }
+            );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SUBMIT BULK REQUIREMENT
+===================================================== */
+
+function submitBulkRequirement(
+    event
+) {
+
+
+    event.preventDefault();
+
+
+    const businessType =
+        document.getElementById(
+            "businessType"
+        ).value;
+
+
+    const businessName =
+        document.getElementById(
+            "businessName"
+        ).value.trim();
+
+
+    const contact =
+        document.getElementById(
+            "bulkContact"
+        ).value.trim();
+
+
+    const email =
+        document.getElementById(
+            "bulkEmail"
+        ).value.trim();
+
+
+    const quantity =
+        document.getElementById(
+            "bulkQuantity"
+        ).value.trim();
+
+
+    const frequency =
+        document.getElementById(
+            "bulkFrequency"
+        ).value;
+
+
+    const delivery =
+        document.getElementById(
+            "bulkDelivery"
+        ).value;
+
+
+    const location =
+        document.getElementById(
+            "bulkLocation"
+        ).value.trim();
+
+
+    const message =
+        document.getElementById(
+            "bulkMessage"
+        ).value.trim();
+
+
+
+    if (
+        !businessType ||
+        !businessName ||
+        !contact ||
+        !quantity ||
+        !frequency
+    ) {
+
+        alert(
+            "Please fill in all required fields."
+        );
+
+        return;
+
+    }
+
+
+
+    const requirement = {
+
+        id:
+            "BULK" +
+            Date.now(),
+
+        businessType:
+            businessType,
+
+        businessName:
+            businessName,
+
+        contact:
+            contact,
+
+        email:
+            email,
+
+        products:
+            selectedBulkProducts,
+
+        quantity:
+            quantity,
+
+        frequency:
+            frequency,
+
+        delivery:
+            delivery,
+
+        location:
+            location,
+
+        message:
+            message,
+
+        createdAt:
+            new Date().toLocaleString(
+                "en-IN"
+            )
+
+    };
+
+
+
+    const existing =
+        JSON.parse(
+            localStorage.getItem(
+                "krushilinkBulkRequirements"
+            )
+        ) || [];
+
+
+    existing.push(
+        requirement
+    );
+
+
+    localStorage.setItem(
+        "krushilinkBulkRequirements",
+        JSON.stringify(
+            existing
+        )
+    );
+
+
+
+    document
+        .getElementById(
+            "bulkSuccess"
+        )
+        .classList.add(
+            "show"
+        );
+
+
+    document
+        .getElementById(
+            "bulkForm"
+        )
+        .style.display =
+            "none";
+
+
+    document
+        .getElementById(
+            "bulkSuccess"
+        )
+        .scrollIntoView({
+
+            behavior:
+                "smooth",
+
+            block:
+                "center"
+
+        });
+
+}
+
+
+
+/* =====================================================
+   FAQ
+===================================================== */
+
+function toggleFAQ(
+    button
+) {
+
+
+    const item =
+        button.parentElement;
+
+
+    document
+        .querySelectorAll(
+            ".faq-item"
+        )
+        .forEach(
+            function(other) {
+
+                if (
+                    other !== item
+                ) {
+
+                    other.classList.remove(
+                        "open"
+                    );
+
+                }
+
+            }
+        );
+
+
+    item.classList.toggle(
+        "open"
+    );
+
+}
+
+
+
+/* =====================================================
+   CART COUNT
+===================================================== */
+
+function updateBulkCartCount() {
+
+
+    const cart =
+        JSON.parse(
+            localStorage.getItem(
+                "krushilinkCart"
+            )
+        ) || [];
+
+
+    const total =
+        cart.reduce(
+            function(sum, item) {
+
+                return sum +
+                    (item.quantity || 0);
+
+            },
+            0
+        );
+
+
+    const count =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    if (count) {
+
+        count.textContent =
+            total;
+
+    }
+
+}
+
+
+updateBulkCartCount();
+
+
+</script>
+
+
+</body>
+
+</html>

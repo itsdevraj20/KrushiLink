@@ -1,0 +1,2639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Connect directly with organic farmers through KrushiLink.">
+
+    <title>Connect & Confirm | KrushiLink</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+
+    <style>
+
+        /* =====================================================
+           PAGE
+        ===================================================== */
+
+        .connect-page {
+
+            padding:
+                50px 0 80px;
+
+            background:
+                #f7faf7;
+
+            min-height:
+                75vh;
+
+        }
+
+
+        .connect-header {
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        .connect-header h1 {
+
+            margin:
+                8px 0;
+
+        }
+
+
+        .connect-header p {
+
+            color:
+                var(--text-light);
+
+            max-width:
+                700px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* =====================================================
+           MAIN LAYOUT
+        ===================================================== */
+
+        .connect-layout {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 360px;
+
+            gap:
+                25px;
+
+            align-items:
+                start;
+
+        }
+
+
+        .connect-main {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                20px;
+
+        }
+
+
+        .connect-card {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding:
+                25px;
+
+        }
+
+
+        .connect-card h2 {
+
+            margin:
+                0 0 18px;
+
+            font-size:
+                1.15rem;
+
+        }
+
+
+        /* =====================================================
+           FARMER CARD
+        ===================================================== */
+
+        .farmer-connect-card {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+            padding:
+                18px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                15px;
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .farmer-connect-info {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                13px;
+
+        }
+
+
+        .farmer-avatar {
+
+            width:
+                55px;
+
+            height:
+                55px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                50%;
+
+            font-size:
+                1.8rem;
+
+        }
+
+
+        .farmer-name {
+
+            font-weight:
+                800;
+
+        }
+
+
+        .farmer-location {
+
+            font-size:
+                0.7rem;
+
+            color:
+                var(--text-light);
+
+            margin-top:
+                3px;
+
+        }
+
+
+        .farmer-status {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                5px;
+
+            margin-top:
+                5px;
+
+            font-size:
+                0.65rem;
+
+            color:
+                #388e3c;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .status-dot {
+
+            width:
+                7px;
+
+            height:
+                7px;
+
+            background:
+                #4caf50;
+
+            border-radius:
+                50%;
+
+        }
+
+
+        /* =====================================================
+           PRODUCT LIST
+        ===================================================== */
+
+        .request-item {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                55px 1fr auto;
+
+            align-items:
+                center;
+
+            gap:
+                14px;
+
+            padding:
+                14px 0;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .request-item:last-child {
+
+            border-bottom:
+                none;
+
+        }
+
+
+        .request-item-icon {
+
+            width:
+                55px;
+
+            height:
+                55px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                #edf6ed;
+
+            border-radius:
+                12px;
+
+            font-size:
+                1.8rem;
+
+        }
+
+
+        .request-item-name {
+
+            font-weight:
+                700;
+
+        }
+
+
+        .request-item-meta {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                0.7rem;
+
+            margin-top:
+                4px;
+
+        }
+
+
+        .request-item-price {
+
+            text-align:
+                right;
+
+            font-weight:
+                800;
+
+        }
+
+
+        /* =====================================================
+           CUSTOMER FORM
+        ===================================================== */
+
+        .form-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                17px;
+
+        }
+
+
+        .form-group.full {
+
+            grid-column:
+                1 / -1;
+
+        }
+
+
+        .form-group label {
+
+            display:
+                block;
+
+            font-size:
+                0.78rem;
+
+            font-weight:
+                700;
+
+            margin-bottom:
+                7px;
+
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+
+            width:
+                100%;
+
+            padding:
+                12px 13px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-sm);
+
+            outline:
+                none;
+
+            font-family:
+                inherit;
+
+            box-sizing:
+                border-box;
+
+        }
+
+
+        .form-group textarea {
+
+            min-height:
+                100px;
+
+            resize:
+                vertical;
+
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        /* =====================================================
+           DELIVERY OPTIONS
+        ===================================================== */
+
+        .delivery-options {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    3,
+                    1fr
+                );
+
+            gap:
+                10px;
+
+        }
+
+
+        .delivery-option {
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                12px;
+
+            padding:
+                15px 10px;
+
+            text-align:
+                center;
+
+            cursor:
+                pointer;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .delivery-option:hover {
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        .delivery-option.selected {
+
+            background:
+                var(--primary-light);
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        .delivery-option input {
+
+            display:
+                none;
+
+        }
+
+
+        .delivery-option-icon {
+
+            font-size:
+                1.5rem;
+
+            margin-bottom:
+                5px;
+
+        }
+
+
+        .delivery-option strong {
+
+            display:
+                block;
+
+            font-size:
+                0.7rem;
+
+        }
+
+
+        /* =====================================================
+           RIGHT SUMMARY
+        ===================================================== */
+
+        .request-summary {
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding:
+                25px;
+
+            position:
+                sticky;
+
+            top:
+                90px;
+
+        }
+
+
+        .request-summary h2 {
+
+            margin:
+                0 0 20px;
+
+        }
+
+
+        .summary-row {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+
+            padding:
+                9px 0;
+
+            font-size:
+                0.8rem;
+
+        }
+
+
+        .summary-row.total {
+
+            border-top:
+                1px solid
+                var(--border);
+
+            margin-top:
+                12px;
+
+            padding-top:
+                17px;
+
+            font-size:
+                1rem;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .summary-note {
+
+            margin-top:
+                18px;
+
+            padding:
+                15px;
+
+            border-radius:
+                12px;
+
+            background:
+                #fff9e8;
+
+            font-size:
+                0.7rem;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        .connect-submit {
+
+            width:
+                100%;
+
+            margin-top:
+                20px;
+
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .connect-empty {
+
+            display:
+                none;
+
+            text-align:
+                center;
+
+            background:
+                white;
+
+            padding:
+                65px 20px;
+
+            border-radius:
+                25px;
+
+            border:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .connect-empty.show {
+
+            display:
+                block;
+
+        }
+
+
+        .connect-empty-icon {
+
+            font-size:
+                4.5rem;
+
+        }
+
+
+        /* =====================================================
+           SUCCESS
+        ===================================================== */
+
+        .connect-success {
+
+            display:
+                none;
+
+            max-width:
+                750px;
+
+            margin:
+                20px auto;
+
+            text-align:
+                center;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                25px;
+
+            padding:
+                55px 25px;
+
+        }
+
+
+        .connect-success.show {
+
+            display:
+                block;
+
+        }
+
+
+        .success-icon {
+
+            font-size:
+                4.5rem;
+
+        }
+
+
+        .request-id {
+
+            display:
+                inline-block;
+
+            margin:
+                12px 0;
+
+            padding:
+                8px 14px;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                8px;
+
+            font-weight:
+                800;
+
+        }
+
+
+        .success-actions {
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            gap:
+                10px;
+
+            flex-wrap:
+                wrap;
+
+            margin-top:
+                22px;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .connect-layout {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .request-summary {
+
+                position:
+                    static;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .form-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .form-group.full {
+
+                grid-column:
+                    auto;
+
+            }
+
+
+            .delivery-options {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .farmer-connect-card {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .farmer-connect-card .btn {
+
+                width:
+                    100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container navbar-inner">
+
+
+        <a href="index.html"
+           class="logo">
+
+            🌱 KrushiLink
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Organic Produce
+            </a>
+
+            <a href="farmers.html">
+                Farmers
+            </a>
+
+            <a href="prebook.html">
+                Pre-Book
+            </a>
+
+            <a href="ready-to-cook.html">
+                Ready-to-Cook
+            </a>
+
+            <a href="bulk-orders.html">
+                Bulk Orders
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+
+            <a href="chat.html"
+               class="nav-icon">
+
+                💬
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-icon">
+
+                🛒
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="farmer-register.html"
+               class="btn btn-primary btn-small">
+
+                Join as Farmer
+
+            </a>
+
+
+        </div>
+
+
+        <button
+            class="menu-toggle"
+            onclick="toggleMenu()">
+
+            ☰
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="connect-page">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================= -->
+
+        <div class="connect-header">
+
+
+            <span class="section-label">
+
+                🤝 CONNECT WITH FARMER
+
+            </span>
+
+
+            <h1>
+
+                Review & Connect
+
+            </h1>
+
+
+            <p>
+
+                Your selected produce is ready.
+                Confirm your requirements and
+                connect directly with the farmer
+                to discuss availability, final
+                pricing and delivery.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             EMPTY CART
+        ================================================= -->
+
+        <div
+            class="connect-empty"
+            id="connectEmpty">
+
+
+            <div class="connect-empty-icon">
+                🛒
+            </div>
+
+
+            <h2>
+                Nothing to connect yet
+            </h2>
+
+
+            <p style="color:var(--text-light);">
+
+                Add organic vegetables or fruits
+                to your cart first.
+
+            </p>
+
+
+            <a
+                href="products.html"
+                class="btn btn-primary"
+                style="margin-top:20px;">
+
+                🥬 Browse Organic Produce
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================= -->
+
+        <div
+            class="connect-layout"
+            id="connectLayout">
+
+
+            <div class="connect-main">
+
+
+                <!-- =================================================
+                     FARMER
+                ================================================= -->
+
+                <section class="connect-card">
+
+
+                    <h2>
+
+                        👨‍🌾 Farmer
+
+                    </h2>
+
+
+                    <div
+                        id="farmerContainer">
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =================================================
+                     PRODUCTS
+                ================================================= -->
+
+                <section class="connect-card">
+
+
+                    <h2>
+
+                        🥬 Your Produce Request
+
+                    </h2>
+
+
+                    <div
+                        id="requestItems">
+                    </div>
+
+
+                </section>
+
+
+
+                <!-- =================================================
+                     CUSTOMER DETAILS
+                ================================================= -->
+
+                <section class="connect-card">
+
+
+                    <h2>
+
+                        👤 Your Details
+
+                    </h2>
+
+
+                    <form
+                        id="connectForm"
+                        onsubmit="
+                            submitConnection(event)
+                        ">
+
+
+                        <div class="form-grid">
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="customerName">
+
+                                    Full Name *
+
+                                </label>
+
+
+                                <input
+                                    type="text"
+                                    id="customerName"
+                                    placeholder="Your name"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="customerPhone">
+
+                                    Contact Number *
+
+                                </label>
+
+
+                                <input
+                                    type="tel"
+                                    id="customerPhone"
+                                    placeholder="Your contact number"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="customerEmail">
+
+                                    Email
+
+                                </label>
+
+
+                                <input
+                                    type="email"
+                                    id="customerEmail"
+                                    placeholder="you@example.com">
+
+                            </div>
+
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="customerArea">
+
+                                    Area / City *
+
+                                </label>
+
+
+                                <input
+                                    type="text"
+                                    id="customerArea"
+                                    placeholder="Your area"
+                                    required>
+
+                            </div>
+
+
+
+                            <div class="form-group full">
+
+                                <label
+                                    for="customerAddress">
+
+                                    Delivery Address
+
+                                </label>
+
+
+                                <textarea
+                                    id="customerAddress"
+                                    placeholder="Enter your delivery address...">
+                                </textarea>
+
+                            </div>
+
+
+
+                            <!-- =================================================
+                                 DELIVERY
+                            ================================================= -->
+
+                            <div class="form-group full">
+
+
+                                <label>
+
+                                    How would you like
+                                    to receive it?
+
+                                </label>
+
+
+                                <div
+                                    class="delivery-options">
+
+
+                                    <label
+                                        class="delivery-option selected"
+                                        onclick="
+                                            selectDelivery(
+                                                this,
+                                                'Discuss with Farmer'
+                                            )
+                                        ">
+
+
+                                        <input
+                                            type="radio"
+                                            name="delivery"
+                                            value="Discuss with Farmer"
+                                            checked>
+
+
+                                        <div class="delivery-option-icon">
+                                            🤝
+                                        </div>
+
+
+                                        <strong>
+                                            Discuss with Farmer
+                                        </strong>
+
+
+                                    </label>
+
+
+
+                                    <label
+                                        class="delivery-option"
+                                        onclick="
+                                            selectDelivery(
+                                                this,
+                                                'Farmer Delivery'
+                                            )
+                                        ">
+
+
+                                        <input
+                                            type="radio"
+                                            name="delivery"
+                                            value="Farmer Delivery">
+
+
+                                        <div class="delivery-option-icon">
+                                            🚜
+                                        </div>
+
+
+                                        <strong>
+                                            Farmer Delivery
+                                        </strong>
+
+
+                                    </label>
+
+
+
+                                    <label
+                                        class="delivery-option"
+                                        onclick="
+                                            selectDelivery(
+                                                this,
+                                                'Customer Pickup'
+                                            )
+                                        ">
+
+
+                                        <input
+                                            type="radio"
+                                            name="delivery"
+                                            value="Customer Pickup">
+
+
+                                        <div class="delivery-option-icon">
+                                            📍
+                                        </div>
+
+
+                                        <strong>
+                                            Customer Pickup
+                                        </strong>
+
+
+                                    </label>
+
+
+                                </div>
+
+
+                            </div>
+
+
+
+                            <!-- =================================================
+                                 MESSAGE
+                            ================================================= -->
+
+                            <div class="form-group full">
+
+
+                                <label
+                                    for="customerMessage">
+
+                                    Message to Farmer
+
+                                </label>
+
+
+                                <textarea
+                                    id="customerMessage"
+                                    placeholder="Example: I need these vegetables fresh tomorrow morning. Please let me know availability and your final price.">
+                                </textarea>
+
+
+                            </div>
+
+
+                        </div>
+
+
+                    </form>
+
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================= -->
+
+            <aside
+                class="request-summary">
+
+
+                <h2>
+
+                    Request Summary
+
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Products
+                    </span>
+
+                    <strong
+                        id="summaryProductCount">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Quantity
+                    </span>
+
+                    <strong
+                        id="summaryQuantity">
+
+                        0
+
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Estimated subtotal
+                    </span>
+
+                    <strong
+                        id="summarySubtotal">
+
+                        ₹0
+
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery
+                    </span>
+
+                    <strong
+                        id="summaryDelivery">
+
+                        Discuss
+
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row total">
+
+                    <span>
+                        Estimated Total
+                    </span>
+
+                    <strong
+                        id="summaryTotal">
+
+                        ₹0
+
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-note">
+
+                    🌱 <strong>
+                    Important:
+                    </strong>
+
+                    This is an estimated amount
+                    based on the listed produce price.
+                    The farmer and customer can
+                    discuss the final price,
+                    availability and delivery
+                    directly.
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary connect-submit"
+                    onclick="
+                        document
+                        .getElementById(
+                            'connectForm'
+                        )
+                        .requestSubmit()
+                    ">
+
+                    🤝 Send Request to Farmer
+
+                </button>
+
+
+                <a
+                    href="cart.html"
+                    style="
+                    display:block;
+                    text-align:center;
+                    margin-top:15px;
+                    font-size:.75rem;
+                    ">
+
+                    ← Back to Cart
+
+                </a>
+
+
+            </aside>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             SUCCESS
+        ================================================= -->
+
+        <div
+            class="connect-success"
+            id="connectSuccess">
+
+
+            <div class="success-icon">
+                🌱
+            </div>
+
+
+            <h2>
+
+                Request Sent Successfully!
+
+            </h2>
+
+
+            <p>
+
+                Your request has been created.
+                The next step is to communicate
+                directly with the farmer.
+
+            </p>
+
+
+            <div
+                class="request-id"
+                id="requestId">
+
+                KL-REQ-000000
+
+            </div>
+
+
+            <p
+                style="
+                color:var(--text-light);
+                line-height:1.6;
+                ">
+
+                You can discuss the final price,
+                produce availability, quantity and
+                delivery arrangement with the farmer.
+
+            </p>
+
+
+            <div class="success-actions">
+
+
+                <a
+                    href="chat.html"
+                    class="btn btn-primary">
+
+                    💬 Chat With Farmer
+
+                </a>
+
+
+                <a
+                    href="farmers.html"
+                    class="btn btn-outline">
+
+                    👨‍🌾 View Farmers
+
+                </a>
+
+
+                <a
+                    href="products.html"
+                    class="btn btn-outline">
+
+                    🥬 Continue Shopping
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <a href="index.html"
+                   class="logo footer-logo">
+
+                    🌱 KrushiLink
+
+                </a>
+
+
+                <p>
+
+                    Connecting customers directly
+                    with organic farmers.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="products.html">
+                    Organic Produce
+                </a>
+
+                <a href="ready-to-cook.html">
+                    Ready-to-Cook
+                </a>
+
+                <a href="prebook.html">
+                    Pre-Book
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Connect
+                </h3>
+
+                <a href="farmers.html">
+                    Farmers
+                </a>
+
+                <a href="chat.html">
+                    Chat
+                </a>
+
+                <a href="bulk-orders.html">
+                    Bulk Orders
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    KrushiLink
+                </h3>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="farmer-register.html">
+                    Join as Farmer
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 KrushiLink.
+                Organic From Farmers.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+/* =====================================================
+   KRUSHILINK CONNECT & CONFIRM
+   Uses the SAME cart:
+   "krushilinkCart"
+===================================================== */
+
+
+/* =====================================================
+   GET CART
+===================================================== */
+
+function getKrushiCart() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "krushilinkCart"
+        )
+    ) || [];
+
+}
+
+
+
+/* =====================================================
+   PRODUCT EMOJI
+===================================================== */
+
+function getConnectEmoji(item) {
+
+    if (item.emoji) {
+
+        return item.emoji;
+
+    }
+
+
+    const name =
+        (
+            item.name ||
+            ""
+        ).toLowerCase();
+
+
+    if (name.includes("carrot"))
+        return "🥕";
+
+    if (name.includes("tomato"))
+        return "🍅";
+
+    if (name.includes("apple"))
+        return "🍎";
+
+    if (name.includes("mango"))
+        return "🥭";
+
+    if (name.includes("spinach"))
+        return "🥬";
+
+    if (name.includes("broccoli"))
+        return "🥦";
+
+    if (name.includes("potato"))
+        return "🥔";
+
+    if (name.includes("onion"))
+        return "🧅";
+
+
+    return "🥬";
+
+}
+
+
+
+/* =====================================================
+   CALCULATE CART
+===================================================== */
+
+function calculateConnectCart(cart) {
+
+    let subtotal = 0;
+
+    let totalQuantity = 0;
+
+
+    cart.forEach(function(item) {
+
+        const quantity =
+            Number(
+                item.quantity
+            ) || 1;
+
+
+        const price =
+            Number(
+                item.price
+            ) || 0;
+
+
+        subtotal +=
+            price *
+            quantity;
+
+
+        totalQuantity +=
+            quantity;
+
+    });
+
+
+    return {
+
+        subtotal:
+            subtotal,
+
+        totalQuantity:
+            totalQuantity
+
+    };
+
+}
+
+
+
+/* =====================================================
+   SHOW FARMERS
+===================================================== */
+
+function renderFarmers(cart) {
+
+
+    const container =
+        document.getElementById(
+            "farmerContainer"
+        );
+
+
+    if (
+        cart.length === 0
+    ) {
+
+        container.innerHTML =
+            "";
+
+        return;
+
+    }
+
+
+    /*
+       Get unique farmer names
+    */
+
+    const farmers = [];
+
+
+    cart.forEach(function(item) {
+
+        const farmer =
+            item.farmer ||
+            "KrushiLink Farmer";
+
+
+        if (
+            !farmers.includes(
+                farmer
+            )
+        ) {
+
+            farmers.push(
+                farmer
+            );
+
+        }
+
+    });
+
+
+
+    container.innerHTML =
+        "";
+
+
+    farmers.forEach(function(farmer) {
+
+
+        const farmerCard =
+            document.createElement(
+                "div"
+            );
+
+
+        farmerCard.className =
+            "farmer-connect-card";
+
+
+        farmerCard.innerHTML = `
+
+            <div class="farmer-connect-info">
+
+                <div class="farmer-avatar">
+
+                    👨‍🌾
+
+                </div>
+
+
+                <div>
+
+                    <div class="farmer-name">
+
+                        ${farmer}
+
+                    </div>
+
+
+                    <div class="farmer-location">
+
+                        📍 Maharashtra
+
+                    </div>
+
+
+                    <div class="farmer-status">
+
+                        <span class="status-dot">
+                        </span>
+
+                        Organic Farmer
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="farmer.html"
+                class="btn btn-outline btn-small">
+
+                View Profile
+
+            </a>
+
+        `;
+
+
+        container.appendChild(
+            farmerCard
+        );
+
+    });
+
+}
+
+
+
+/* =====================================================
+   RENDER PRODUCTS
+===================================================== */
+
+function renderRequestItems(cart) {
+
+
+    const container =
+        document.getElementById(
+            "requestItems"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+    cart.forEach(function(item) {
+
+
+        const quantity =
+            Number(
+                item.quantity
+            ) || 1;
+
+
+        const price =
+            Number(
+                item.price
+            ) || 0;
+
+
+        const total =
+            quantity *
+            price;
+
+
+        const element =
+            document.createElement(
+                "div"
+            );
+
+
+        element.className =
+            "request-item";
+
+
+        element.innerHTML = `
+
+            <div class="request-item-icon">
+
+                ${getConnectEmoji(item)}
+
+            </div>
+
+
+            <div>
+
+                <div class="request-item-name">
+
+                    ${
+                        item.name ||
+                        "Organic Produce"
+                    }
+
+                </div>
+
+
+                <div class="request-item-meta">
+
+                    ${
+                        item.type ||
+                        "Organic"
+                    }
+
+                    ·
+
+                    ${
+                        quantity
+                    }
+
+                    ${
+                        item.unit ||
+                        "unit"
+                    }
+
+                    ·
+
+                    ${
+                        item.farmer ||
+                        "KrushiLink Farmer"
+                    }
+
+                </div>
+
+            </div>
+
+
+            <div class="request-item-price">
+
+                ₹${total}
+
+            </div>
+
+        `;
+
+
+        container.appendChild(
+            element
+        );
+
+    });
+
+}
+
+
+
+/* =====================================================
+   UPDATE SUMMARY
+===================================================== */
+
+function updateConnectSummary(cart) {
+
+
+    const result =
+        calculateConnectCart(
+            cart
+        );
+
+
+    document.getElementById(
+        "summaryProductCount"
+    ).textContent =
+        cart.length;
+
+
+    document.getElementById(
+        "summaryQuantity"
+    ).textContent =
+        result.totalQuantity;
+
+
+    document.getElementById(
+        "summarySubtotal"
+    ).textContent =
+        "₹" +
+        result.subtotal;
+
+
+    document.getElementById(
+        "summaryTotal"
+    ).textContent =
+        "₹" +
+        result.subtotal;
+
+
+
+    updateDeliverySummary();
+
+}
+
+
+
+/* =====================================================
+   DELIVERY SELECTION
+===================================================== */
+
+function selectDelivery(
+    element,
+    value
+) {
+
+
+    document
+        .querySelectorAll(
+            ".delivery-option"
+        )
+        .forEach(function(option) {
+
+            option.classList.remove(
+                "selected"
+            );
+
+        });
+
+
+    element.classList.add(
+        "selected"
+    );
+
+
+    const radio =
+        element.querySelector(
+            "input"
+        );
+
+
+    if (radio) {
+
+        radio.checked =
+            true;
+
+    }
+
+
+    updateDeliverySummary();
+
+}
+
+
+
+/* =====================================================
+   DELIVERY SUMMARY
+===================================================== */
+
+function updateDeliverySummary() {
+
+
+    const selected =
+        document.querySelector(
+            'input[name="delivery"]:checked'
+        );
+
+
+    const summary =
+        document.getElementById(
+            "summaryDelivery"
+        );
+
+
+    if (
+        selected &&
+        summary
+    ) {
+
+        summary.textContent =
+            selected.value;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SUBMIT REQUEST
+===================================================== */
+
+function submitConnection(
+    event
+) {
+
+
+    event.preventDefault();
+
+
+    const cart =
+        getKrushiCart();
+
+
+    if (
+        cart.length === 0
+    ) {
+
+        alert(
+            "Your cart is empty."
+        );
+
+        return;
+
+    }
+
+
+
+    /* Customer information */
+
+    const customerName =
+        document.getElementById(
+            "customerName"
+        ).value.trim();
+
+
+    const customerPhone =
+        document.getElementById(
+            "customerPhone"
+        ).value.trim();
+
+
+    const customerEmail =
+        document.getElementById(
+            "customerEmail"
+        ).value.trim();
+
+
+    const customerArea =
+        document.getElementById(
+            "customerArea"
+        ).value.trim();
+
+
+    const customerAddress =
+        document.getElementById(
+            "customerAddress"
+        ).value.trim();
+
+
+    const customerMessage =
+        document.getElementById(
+            "customerMessage"
+        ).value.trim();
+
+
+
+    if (
+        !customerName ||
+        !customerPhone ||
+        !customerArea
+    ) {
+
+        alert(
+            "Please fill in your name, contact number and area/city."
+        );
+
+        return;
+
+    }
+
+
+
+    const delivery =
+        document.querySelector(
+            'input[name="delivery"]:checked'
+        )?.value ||
+        "Discuss with Farmer";
+
+
+
+    const totals =
+        calculateConnectCart(
+            cart
+        );
+
+
+
+    /* =================================================
+       CREATE REQUEST
+    ================================================= */
+
+
+    const requestId =
+        "KL-REQ-" +
+        Math.floor(
+            100000 +
+            Math.random() *
+            900000
+        );
+
+
+
+    const request = {
+
+        id:
+            requestId,
+
+        customer: {
+
+            name:
+                customerName,
+
+            phone:
+                customerPhone,
+
+            email:
+                customerEmail,
+
+            area:
+                customerArea,
+
+            address:
+                customerAddress
+
+        },
+
+
+        items:
+            cart,
+
+
+        subtotal:
+            totals.subtotal,
+
+
+        totalQuantity:
+            totals.totalQuantity,
+
+
+        delivery:
+            delivery,
+
+
+        message:
+            customerMessage,
+
+
+        status:
+            "Waiting for Farmer Response",
+
+
+        createdAt:
+            new Date().toLocaleString(
+                "en-IN"
+            )
+
+    };
+
+
+
+    /* =================================================
+       SAVE REQUEST
+    ================================================= */
+
+
+    const requests =
+        JSON.parse(
+            localStorage.getItem(
+                "krushilinkRequests"
+            )
+        ) || [];
+
+
+    requests.push(
+        request
+    );
+
+
+    localStorage.setItem(
+        "krushilinkRequests",
+        JSON.stringify(
+            requests
+        )
+    );
+
+
+
+    /* =================================================
+       SAVE CURRENT REQUEST
+    ================================================= */
+
+    localStorage.setItem(
+        "krushilinkCurrentRequest",
+        JSON.stringify(
+            request
+        )
+    );
+
+
+
+    /* =================================================
+       CLEAR CART
+    ================================================= */
+
+    localStorage.removeItem(
+        "krushilinkCart"
+    );
+
+
+
+    /* =================================================
+       SHOW SUCCESS
+    ================================================= */
+
+    document.getElementById(
+        "connectLayout"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "connectSuccess"
+    ).classList.add(
+        "show"
+    );
+
+
+    document.getElementById(
+        "requestId"
+    ).textContent =
+        requestId;
+
+
+
+    window.scrollTo({
+
+        top:
+            0,
+
+        behavior:
+            "smooth"
+
+    });
+
+
+
+    updateCartCount();
+
+}
+
+
+
+/* =====================================================
+   UPDATE NAV CART COUNT
+===================================================== */
+
+function updateCartCount() {
+
+
+    const cart =
+        getKrushiCart();
+
+
+    let total =
+        0;
+
+
+    cart.forEach(function(item) {
+
+        total +=
+            Number(
+                item.quantity
+            ) || 1;
+
+    });
+
+
+    const count =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    if (count) {
+
+        count.textContent =
+            total;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+
+        const cart =
+            getKrushiCart();
+
+
+
+        if (
+            cart.length === 0
+        ) {
+
+
+            document
+                .getElementById(
+                    "connectLayout"
+                )
+                .style.display =
+                    "none";
+
+
+            document
+                .getElementById(
+                    "connectEmpty"
+                )
+                .classList.add(
+                    "show"
+                );
+
+
+            return;
+
+        }
+
+
+
+        renderFarmers(
+            cart
+        );
+
+
+        renderRequestItems(
+            cart
+        );
+
+
+        updateConnectSummary(
+            cart
+        );
+
+
+        updateCartCount();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

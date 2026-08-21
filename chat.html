@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Chat directly with organic farmers on KrushiLink.">
+
+    <title>Farmer Chat | KrushiLink</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+
+    <style>
+
+        /* =====================================================
+           CHAT PAGE
+        ===================================================== */
+
+        .chat-page {
+
+            padding:
+                40px 0 70px;
+
+            background:
+                #f7faf7;
+
+            min-height:
+                75vh;
+
+        }
+
+
+        .chat-layout {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                300px 1fr;
+
+            height:
+                650px;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                20px;
+
+            overflow:
+                hidden;
+
+        }
+
+
+        /* =====================================================
+           CHAT SIDEBAR
+        ===================================================== */
+
+        .chat-sidebar {
+
+            border-right:
+                1px solid
+                var(--border);
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+        }
+
+
+        .chat-sidebar-header {
+
+            padding:
+                22px;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .chat-sidebar-header h2 {
+
+            margin:
+                0 0 5px;
+
+            font-size:
+                1.15rem;
+
+        }
+
+
+        .chat-sidebar-header p {
+
+            margin:
+                0;
+
+            font-size:
+                .7rem;
+
+            color:
+                var(--text-light);
+
+        }
+
+
+        .farmer-chat-list {
+
+            overflow-y:
+                auto;
+
+        }
+
+
+        .farmer-chat {
+
+            display:
+                flex;
+
+            gap:
+                12px;
+
+            padding:
+                16px;
+
+            cursor:
+                pointer;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            transition:
+                .2s ease;
+
+        }
+
+
+        .farmer-chat:hover {
+
+            background:
+                #f7faf7;
+
+        }
+
+
+        .farmer-chat.active {
+
+            background:
+                var(--primary-light);
+
+        }
+
+
+        .farmer-chat-avatar {
+
+            width:
+                45px;
+
+            height:
+                45px;
+
+            flex-shrink:
+                0;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--primary-light);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            font-size:
+                1.4rem;
+
+        }
+
+
+        .farmer-chat-info {
+
+            min-width:
+                0;
+
+            flex:
+                1;
+
+        }
+
+
+        .farmer-chat-name {
+
+            font-weight:
+                800;
+
+            font-size:
+                .78rem;
+
+        }
+
+
+        .farmer-chat-preview {
+
+            color:
+                var(--text-light);
+
+            font-size:
+                .68rem;
+
+            margin-top:
+                4px;
+
+            white-space:
+                nowrap;
+
+            overflow:
+                hidden;
+
+            text-overflow:
+                ellipsis;
+
+        }
+
+
+        /* =====================================================
+           CHAT MAIN
+        ===================================================== */
+
+        .chat-main {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            min-width:
+                0;
+
+        }
+
+
+        .chat-header {
+
+            padding:
+                16px 20px;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+        }
+
+
+        .chat-farmer {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+        }
+
+
+        .chat-farmer-avatar {
+
+            width:
+                45px;
+
+            height:
+                45px;
+
+            border-radius:
+                50%;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            background:
+                var(--primary-light);
+
+            font-size:
+                1.4rem;
+
+        }
+
+
+        .chat-farmer-name {
+
+            font-weight:
+                800;
+
+        }
+
+
+        .chat-farmer-status {
+
+            font-size:
+                .65rem;
+
+            color:
+                #388e3c;
+
+            margin-top:
+                3px;
+
+        }
+
+
+        /* =====================================================
+           REQUEST BAR
+        ===================================================== */
+
+        .request-bar {
+
+            padding:
+                12px 18px;
+
+            background:
+                #f7faf7;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            font-size:
+                .7rem;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                10px;
+
+        }
+
+
+        .request-id-small {
+
+            font-weight:
+                800;
+
+        }
+
+
+        .request-status {
+
+            padding:
+                5px 9px;
+
+            border-radius:
+                12px;
+
+            background:
+                #fff3cd;
+
+            color:
+                #856404;
+
+            font-weight:
+                700;
+
+        }
+
+
+        /* =====================================================
+           MESSAGES
+        ===================================================== */
+
+        .chat-messages {
+
+            flex:
+                1;
+
+            padding:
+                20px;
+
+            overflow-y:
+                auto;
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                12px;
+
+            background:
+                #fbfdfb;
+
+        }
+
+
+        .message {
+
+            max-width:
+                72%;
+
+            padding:
+                11px 14px;
+
+            border-radius:
+                14px;
+
+            font-size:
+                .78rem;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        .message.farmer {
+
+            align-self:
+                flex-start;
+
+            background:
+                #edf6ed;
+
+            border-bottom-left-radius:
+                4px;
+
+        }
+
+
+        .message.customer {
+
+            align-self:
+                flex-end;
+
+            background:
+                var(--primary);
+
+            color:
+                white;
+
+            border-bottom-right-radius:
+                4px;
+
+        }
+
+
+        .message-time {
+
+            display:
+                block;
+
+            font-size:
+                .58rem;
+
+            margin-top:
+                5px;
+
+            opacity:
+                .65;
+
+            text-align:
+                right;
+
+        }
+
+
+        /* =====================================================
+           QUICK TOPICS
+        ===================================================== */
+
+        .quick-topics {
+
+            padding:
+                10px 15px;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            display:
+                flex;
+
+            gap:
+                7px;
+
+            overflow-x:
+                auto;
+
+        }
+
+
+        .quick-topic {
+
+            flex-shrink:
+                0;
+
+            padding:
+                7px 10px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                15px;
+
+            background:
+                white;
+
+            cursor:
+                pointer;
+
+            font-size:
+                .65rem;
+
+        }
+
+
+        .quick-topic:hover {
+
+            border-color:
+                var(--primary);
+
+            background:
+                var(--primary-light);
+
+        }
+
+
+        /* =====================================================
+           CHAT INPUT
+        ===================================================== */
+
+        .chat-input-area {
+
+            padding:
+                12px 15px;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            display:
+                flex;
+
+            align-items:
+                flex-end;
+
+            gap:
+                10px;
+
+        }
+
+
+        .chat-input {
+
+            flex:
+                1;
+
+            resize:
+                none;
+
+            min-height:
+                42px;
+
+            max-height:
+                100px;
+
+            padding:
+                11px 13px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                12px;
+
+            outline:
+                none;
+
+            font-family:
+                inherit;
+
+        }
+
+
+        .chat-input:focus {
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        .send-message {
+
+            width:
+                45px;
+
+            height:
+                45px;
+
+            border:
+                none;
+
+            border-radius:
+                12px;
+
+            background:
+                var(--primary);
+
+            color:
+                white;
+
+            cursor:
+                pointer;
+
+            font-size:
+                1rem;
+
+        }
+
+
+        .send-message:hover {
+
+            background:
+                var(--primary-dark);
+
+        }
+
+
+        /* =====================================================
+           NO REQUEST
+        ===================================================== */
+
+        .no-request {
+
+            display:
+                none;
+
+            text-align:
+                center;
+
+            padding:
+                70px 20px;
+
+            background:
+                white;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                25px;
+
+        }
+
+
+        .no-request.show {
+
+            display:
+                block;
+
+        }
+
+
+        .no-request-icon {
+
+            font-size:
+                4rem;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .chat-layout {
+
+                grid-template-columns:
+                    1fr;
+
+                height:
+                    700px;
+
+            }
+
+
+            .chat-sidebar {
+
+                display:
+                    none;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .chat-page {
+
+                padding-top:
+                    25px;
+
+            }
+
+
+            .chat-layout {
+
+                border-radius:
+                    12px;
+
+            }
+
+
+            .message {
+
+                max-width:
+                    85%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container navbar-inner">
+
+
+        <a href="index.html"
+           class="logo">
+
+            🌱 KrushiLink
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Organic Produce
+            </a>
+
+            <a href="farmers.html">
+                Farmers
+            </a>
+
+            <a href="prebook.html">
+                Pre-Book
+            </a>
+
+            <a href="ready-to-cook.html">
+                Ready-to-Cook
+            </a>
+
+            <a href="bulk-orders.html">
+                Bulk Orders
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+
+            <a href="chat.html"
+               class="nav-icon">
+
+                💬
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-icon">
+
+                🛒
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="farmer-register.html"
+               class="btn btn-primary btn-small">
+
+                Join as Farmer
+
+            </a>
+
+
+        </div>
+
+
+        <button
+            class="menu-toggle"
+            onclick="toggleMenu()">
+
+            ☰
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="chat-page">
+
+    <div class="container">
+
+
+        <!-- =================================================
+             PAGE TITLE
+        ================================================= -->
+
+        <div
+            style="
+            margin-bottom:25px;
+            ">
+
+
+            <span class="section-label">
+
+                💬 DIRECT FARMER CONNECTION
+
+            </span>
+
+
+            <h1
+                style="
+                margin:8px 0;
+                ">
+
+                Chat With Farmer
+
+            </h1>
+
+
+            <p
+                style="
+                color:var(--text-light);
+                max-width:650px;
+                ">
+
+                Discuss availability, quantity,
+                final pricing and delivery directly
+                with the farmer.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             NO REQUEST
+        ================================================= -->
+
+        <div
+            class="no-request"
+            id="noRequest">
+
+
+            <div class="no-request-icon">
+                💬
+            </div>
+
+
+            <h2>
+                No active farmer request
+            </h2>
+
+
+            <p
+                style="
+                color:var(--text-light);
+                ">
+
+                Add organic produce to your cart
+                and send a request to a farmer
+                before starting a conversation.
+
+            </p>
+
+
+            <a
+                href="products.html"
+                class="btn btn-primary"
+                style="margin-top:20px;">
+
+                🥬 Find Organic Produce
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             CHAT
+        ================================================= -->
+
+        <div
+            class="chat-layout"
+            id="chatLayout">
+
+
+            <!-- =================================================
+                 SIDEBAR
+            ================================================= -->
+
+            <aside
+                class="chat-sidebar">
+
+
+                <div
+                    class="chat-sidebar-header">
+
+
+                    <h2>
+                        Farmer Connections
+                    </h2>
+
+
+                    <p>
+                        Your active requests
+                    </p>
+
+
+                </div>
+
+
+                <div
+                    class="farmer-chat-list"
+                    id="farmerChatList">
+                </div>
+
+
+            </aside>
+
+
+
+            <!-- =================================================
+                 CHAT MAIN
+            ================================================= -->
+
+            <section class="chat-main">
+
+
+                <!-- HEADER -->
+
+                <div class="chat-header">
+
+
+                    <div
+                        class="chat-farmer">
+
+
+                        <div
+                            class="chat-farmer-avatar">
+
+                            👨‍🌾
+
+                        </div>
+
+
+                        <div>
+
+                            <div
+                                class="chat-farmer-name"
+                                id="chatFarmerName">
+
+                                Farmer
+
+                            </div>
+
+
+                            <div
+                                class="chat-farmer-status">
+
+                                ● Organic Farmer
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        href="farmer.html"
+                        class="btn btn-outline btn-small">
+
+                        View Profile
+
+                    </a>
+
+
+                </div>
+
+
+
+                <!-- REQUEST -->
+
+                <div
+                    class="request-bar">
+
+
+                    <span>
+
+                        Request:
+
+                        <strong
+                            class="request-id-small"
+                            id="requestId">
+
+                            KL-REQ-000000
+
+                        </strong>
+
+                    </span>
+
+
+                    <span
+                        class="request-status"
+                        id="requestStatus">
+
+                        Waiting for Farmer Response
+
+                    </span>
+
+
+                </div>
+
+
+
+                <!-- MESSAGES -->
+
+                <div
+                    class="chat-messages"
+                    id="chatMessages">
+                </div>
+
+
+
+                <!-- QUICK TOPICS -->
+
+                <div
+                    class="quick-topics">
+
+
+                    <button
+                        class="quick-topic"
+                        onclick="
+                            useQuickMessage(
+                                'Is the produce available?'
+                            )
+                        ">
+
+                        🥬 Availability
+
+                    </button>
+
+
+                    <button
+                        class="quick-topic"
+                        onclick="
+                            useQuickMessage(
+                                'What is your final price?'
+                            )
+                        ">
+
+                        💰 Price
+
+                    </button>
+
+
+                    <button
+                        class="quick-topic"
+                        onclick="
+                            useQuickMessage(
+                                'Can you provide this quantity?'
+                            )
+                        ">
+
+                        📦 Quantity
+
+                    </button>
+
+
+                    <button
+                        class="quick-topic"
+                        onclick="
+                            useQuickMessage(
+                                'Can we discuss delivery?'
+                            )
+                        ">
+
+                        🚜 Delivery
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- INPUT -->
+
+                <div
+                    class="chat-input-area">
+
+
+                    <textarea
+                        class="chat-input"
+                        id="chatInput"
+                        placeholder="Type your message to the farmer..."
+                        onkeydown="
+                            handleChatKey(event)
+                        ">
+                    </textarea>
+
+
+                    <button
+                        class="send-message"
+                        onclick="
+                            sendMessage()
+                        ">
+
+                        ➤
+
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <a href="index.html"
+                   class="logo footer-logo">
+
+                    🌱 KrushiLink
+
+                </a>
+
+
+                <p>
+
+                    Connecting customers directly
+                    with organic farmers.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="products.html">
+                    Organic Produce
+                </a>
+
+                <a href="ready-to-cook.html">
+                    Ready-to-Cook
+                </a>
+
+                <a href="prebook.html">
+                    Pre-Book
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Connect
+                </h3>
+
+                <a href="farmers.html">
+                    Farmers
+                </a>
+
+                <a href="chat.html">
+                    Chat
+                </a>
+
+                <a href="bulk-orders.html">
+                    Bulk Orders
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    KrushiLink
+                </h3>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="farmer-register.html">
+                    Join as Farmer
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 KrushiLink.
+                Organic From Farmers.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<script src="js/script.js"></script>
+
+
+
+<script>
+
+/* =====================================================
+   KRUSHILINK CHAT
+===================================================== */
+
+
+/* =====================================================
+   STORAGE HELPERS
+===================================================== */
+
+function getCurrentRequest() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "krushilinkCurrentRequest"
+        )
+    ) || null;
+
+}
+
+
+function getRequests() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "krushilinkRequests"
+        )
+    ) || [];
+
+}
+
+
+function saveRequests(requests) {
+
+    localStorage.setItem(
+        "krushilinkRequests",
+        JSON.stringify(
+            requests
+        )
+    );
+
+}
+
+
+
+/* =====================================================
+   CART COUNT
+===================================================== */
+
+function updateChatCartCount() {
+
+    const cart =
+        JSON.parse(
+            localStorage.getItem(
+                "krushilinkCart"
+            )
+        ) || [];
+
+
+    let count = 0;
+
+
+    cart.forEach(function(item) {
+
+        count +=
+            Number(
+                item.quantity
+            ) || 1;
+
+    });
+
+
+    const element =
+        document.getElementById(
+            "cartCount"
+        );
+
+
+    if (element) {
+
+        element.textContent =
+            count;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   FARMER NAME
+===================================================== */
+
+function getRequestFarmer(request) {
+
+    if (
+        request &&
+        request.items &&
+        request.items.length
+    ) {
+
+        return (
+            request.items[0].farmer ||
+            "KrushiLink Farmer"
+        );
+
+    }
+
+
+    return "KrushiLink Farmer";
+
+}
+
+
+
+/* =====================================================
+   LOAD CHAT
+===================================================== */
+
+function loadChat() {
+
+
+    const request =
+        getCurrentRequest();
+
+
+    const chatLayout =
+        document.getElementById(
+            "chatLayout"
+        );
+
+
+    const noRequest =
+        document.getElementById(
+            "noRequest"
+        );
+
+
+
+    if (
+        !request
+    ) {
+
+
+        chatLayout.style.display =
+            "none";
+
+
+        noRequest.classList.add(
+            "show"
+        );
+
+
+        return;
+
+    }
+
+
+
+    chatLayout.style.display =
+        "grid";
+
+
+    noRequest.classList.remove(
+        "show"
+    );
+
+
+
+    const farmerName =
+        getRequestFarmer(
+            request
+        );
+
+
+
+    document.getElementById(
+        "chatFarmerName"
+    ).textContent =
+        farmerName;
+
+
+
+    document.getElementById(
+        "requestId"
+    ).textContent =
+        request.id;
+
+
+
+    document.getElementById(
+        "requestStatus"
+    ).textContent =
+        request.status ||
+        "Waiting for Farmer Response";
+
+
+
+    renderSidebar(
+        request
+    );
+
+
+    renderMessages(
+        request
+    );
+
+}
+
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+function renderSidebar(
+    currentRequest
+) {
+
+
+    const list =
+        document.getElementById(
+            "farmerChatList"
+        );
+
+
+    const requests =
+        getRequests();
+
+
+    list.innerHTML =
+        "";
+
+
+
+    /*
+       Show newest request first
+    */
+
+    requests
+        .slice()
+        .reverse()
+        .forEach(function(request) {
+
+
+            const farmer =
+                getRequestFarmer(
+                    request
+                );
+
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "farmer-chat";
+
+
+            if (
+                request.id ===
+                currentRequest.id
+            ) {
+
+                item.classList.add(
+                    "active"
+                );
+
+            }
+
+
+            item.innerHTML = `
+
+                <div class="farmer-chat-avatar">
+
+                    👨‍🌾
+
+                </div>
+
+
+                <div class="farmer-chat-info">
+
+                    <div class="farmer-chat-name">
+
+                        ${farmer}
+
+                    </div>
+
+
+                    <div class="farmer-chat-preview">
+
+                        ${request.id}
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+
+            item.onclick =
+                function() {
+
+                    localStorage.setItem(
+                        "krushilinkCurrentRequest",
+                        JSON.stringify(
+                            request
+                        )
+                    );
+
+
+                    loadChat();
+
+                };
+
+
+
+            list.appendChild(
+                item
+            );
+
+        });
+
+}
+
+
+
+/* =====================================================
+   RENDER MESSAGES
+===================================================== */
+
+function renderMessages(
+    request
+) {
+
+
+    const container =
+        document.getElementById(
+            "chatMessages"
+        );
+
+
+    container.innerHTML =
+        "";
+
+
+
+    /*
+       Opening system message
+    */
+
+    addMessageToUI(
+
+        container,
+
+        "farmer",
+
+        `Hello! 👋 Your request ${
+            request.id
+        } has been received. Let's discuss your produce requirements.`,
+
+        "Now"
+
+    );
+
+
+
+    /*
+       Show requested products
+    */
+
+    if (
+        request.items &&
+        request.items.length
+    ) {
+
+
+        let productText =
+            "Your request includes: ";
+
+
+        request.items.forEach(
+            function(item, index) {
+
+
+                if (
+                    index > 0
+                ) {
+
+                    productText +=
+                        ", ";
+
+                }
+
+
+                productText +=
+                    `${item.name || "Organic produce"} × ${item.quantity || 1}`;
+
+            }
+        );
+
+
+        addMessageToUI(
+
+            container,
+
+            "customer",
+
+            productText,
+
+            "Request"
+
+        );
+
+    }
+
+
+
+    /*
+       Customer's original message
+    */
+
+    if (
+        request.message
+    ) {
+
+
+        addMessageToUI(
+
+            container,
+
+            "customer",
+
+            request.message,
+
+            "Request"
+
+        );
+
+    }
+
+
+
+    /*
+       Previous stored messages
+    */
+
+    if (
+        request.messages &&
+        request.messages.length
+    ) {
+
+
+        request.messages.forEach(
+            function(message) {
+
+
+                addMessageToUI(
+
+                    container,
+
+                    message.sender,
+
+                    message.text,
+
+                    message.time
+
+                );
+
+            }
+        );
+
+    }
+
+
+
+    container.scrollTop =
+        container.scrollHeight;
+
+}
+
+
+
+/* =====================================================
+   ADD MESSAGE UI
+===================================================== */
+
+function addMessageToUI(
+
+    container,
+    sender,
+    text,
+    time
+
+) {
+
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+
+    message.className =
+        "message " +
+        (
+            sender === "customer"
+                ? "customer"
+                : "farmer"
+        );
+
+
+    message.innerHTML = `
+
+        ${escapeHTML(text)}
+
+        <span class="message-time">
+
+            ${time || "Now"}
+
+        </span>
+
+    `;
+
+
+    container.appendChild(
+        message
+    );
+
+}
+
+
+
+/* =====================================================
+   ESCAPE TEXT
+===================================================== */
+
+function escapeHTML(
+    text
+) {
+
+
+    const div =
+        document.createElement(
+            "div"
+        );
+
+
+    div.textContent =
+        text;
+
+
+    return div.innerHTML;
+
+}
+
+
+
+/* =====================================================
+   SEND MESSAGE
+===================================================== */
+
+function sendMessage() {
+
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+
+    const text =
+        input.value.trim();
+
+
+    if (
+        !text
+    ) {
+
+        return;
+
+    }
+
+
+
+    const request =
+        getCurrentRequest();
+
+
+    if (
+        !request
+    ) {
+
+        alert(
+            "No active farmer request found."
+        );
+
+        return;
+
+    }
+
+
+
+    /*
+       Create message
+    */
+
+    const message = {
+
+        sender:
+            "customer",
+
+        text:
+            text,
+
+        time:
+            new Date().toLocaleTimeString(
+                "en-IN",
+                {
+                    hour:
+                        "2-digit",
+
+                    minute:
+                        "2-digit"
+                }
+            )
+
+    };
+
+
+
+    /*
+       Create messages array
+       if it doesn't exist
+    */
+
+    if (
+        !request.messages
+    ) {
+
+        request.messages =
+            [];
+
+    }
+
+
+
+    request.messages.push(
+        message
+    );
+
+
+
+    /*
+       Save current request
+    */
+
+    localStorage.setItem(
+
+        "krushilinkCurrentRequest",
+
+        JSON.stringify(
+            request
+        )
+
+    );
+
+
+
+    /*
+       Update request list
+    */
+
+    const requests =
+        getRequests();
+
+
+    const index =
+        requests.findIndex(
+            function(item) {
+
+                return (
+                    item.id ===
+                    request.id
+                );
+
+            }
+        );
+
+
+
+    if (
+        index !== -1
+    ) {
+
+        requests[index] =
+            request;
+
+        saveRequests(
+            requests
+        );
+
+    }
+
+
+
+    /*
+       Render
+    */
+
+    renderMessages(
+        request
+    );
+
+
+    input.value =
+        "";
+
+
+    input.focus();
+
+}
+
+
+
+/* =====================================================
+   QUICK MESSAGE
+===================================================== */
+
+function useQuickMessage(
+    message
+) {
+
+
+    const input =
+        document.getElementById(
+            "chatInput"
+        );
+
+
+    input.value =
+        message;
+
+
+    input.focus();
+
+}
+
+
+
+/* =====================================================
+   ENTER TO SEND
+===================================================== */
+
+function handleChatKey(
+    event
+) {
+
+
+    if (
+        event.key ===
+        "Enter" &&
+        !event.shiftKey
+    ) {
+
+
+        event.preventDefault();
+
+
+        sendMessage();
+
+    }
+
+}
+
+
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+
+        updateChatCartCount();
+
+
+        loadChat();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>

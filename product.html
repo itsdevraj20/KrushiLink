@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="View organic produce details and connect directly with farmers on KrushiLink.">
+
+    <title>Product | KrushiLink</title>
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <style>
+
+        /* =================================================
+           PRODUCT PAGE
+        ================================================= */
+
+        .product-page {
+            padding: 70px 0;
+        }
+
+
+        .product-detail-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 60px;
+
+            align-items: start;
+
+        }
+
+
+        .product-detail-image {
+
+            min-height: 500px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #e8f5e9,
+                    #f8fff8
+                );
+
+            border-radius: 30px;
+
+            font-size: 12rem;
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        .product-detail-image .organic-badge {
+
+            top: 25px;
+
+            left: 25px;
+
+            font-size: 0.75rem;
+
+            padding: 8px 13px;
+
+        }
+
+
+        .product-detail-info {
+
+            padding-top: 10px;
+
+        }
+
+
+        .product-detail-category {
+
+            color:
+                var(--primary);
+
+            font-size: 0.75rem;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .product-detail-info h1 {
+
+            font-size:
+                clamp(
+                    2.2rem,
+                    5vw,
+                    3.5rem
+                );
+
+            line-height: 1.1;
+
+            margin:
+                8px 0 12px;
+
+        }
+
+
+        .product-price {
+
+            display: flex;
+
+            align-items: baseline;
+
+            gap: 7px;
+
+            margin:
+                20px 0;
+
+        }
+
+
+        .product-price strong {
+
+            color:
+                var(--primary-dark);
+
+            font-size: 2rem;
+
+        }
+
+
+        .product-price span {
+
+            color:
+                var(--text-light);
+
+        }
+
+
+        .product-description-large {
+
+            color:
+                var(--text-light);
+
+            font-size: 1rem;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* FARMER */
+
+        .farmer-box {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 18px;
+
+            margin-bottom: 25px;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                var(--radius);
+
+        }
+
+
+        .farmer-avatar {
+
+            width: 52px;
+
+            height: 52px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            background: white;
+
+            border-radius: 50%;
+
+            font-size: 1.6rem;
+
+        }
+
+
+        .farmer-box small {
+
+            display: block;
+
+            color:
+                var(--text-light);
+
+            font-size: 0.72rem;
+
+        }
+
+
+        .farmer-box strong {
+
+            display: block;
+
+            margin: 2px 0;
+
+        }
+
+
+        .farmer-box a {
+
+            color:
+                var(--primary);
+
+            font-size: 0.8rem;
+
+            font-weight: 700;
+
+        }
+
+
+        /* PRODUCT TYPE */
+
+        .option-title {
+
+            display: block;
+
+            margin-bottom: 10px;
+
+            font-size: 0.9rem;
+
+            font-weight: 800;
+
+        }
+
+
+        .product-type-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap: 12px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .type-option {
+
+            padding: 15px;
+
+            text-align: left;
+
+            border:
+                2px solid
+                var(--border);
+
+            background: white;
+
+            border-radius:
+                var(--radius-sm);
+
+            transition:
+                all 0.2s ease;
+
+        }
+
+
+        .type-option:hover {
+
+            border-color:
+                var(--primary);
+
+        }
+
+
+        .type-option.selected {
+
+            border-color:
+                var(--primary);
+
+            background:
+                var(--primary-light);
+
+        }
+
+
+        .type-option strong {
+
+            display: block;
+
+            margin-bottom: 3px;
+
+        }
+
+
+        .type-option span {
+
+            color:
+                var(--text-light);
+
+            font-size: 0.76rem;
+
+        }
+
+
+        /* QUANTITY */
+
+        .quantity-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .quantity-control {
+
+            display: flex;
+
+            align-items: center;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius:
+                var(--radius-sm);
+
+            overflow: hidden;
+
+        }
+
+
+        .quantity-control button {
+
+            width: 42px;
+
+            height: 42px;
+
+            border: none;
+
+            background:
+                var(--primary-light);
+
+            color:
+                var(--primary-dark);
+
+            font-size: 1.2rem;
+
+            font-weight: 700;
+
+        }
+
+
+        .quantity-control input {
+
+            width: 55px;
+
+            height: 42px;
+
+            text-align: center;
+
+            border: none;
+
+            outline: none;
+
+            font-weight: 700;
+
+        }
+
+
+        /* ACTIONS */
+
+        .product-actions {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .product-actions .btn {
+
+            width: 100%;
+
+        }
+
+
+        .contact-farmer-btn {
+
+            width: 100%;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        /* PRODUCT FEATURES */
+
+        .product-features {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap: 10px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .product-feature {
+
+            color:
+                var(--text-light);
+
+            font-size: 0.82rem;
+
+        }
+
+
+        .product-feature strong {
+
+            color:
+                var(--text);
+
+        }
+
+
+        /* INFO SECTION */
+
+        .product-info-section {
+
+            padding:
+                70px 0;
+
+            background:
+                #f0f7f0;
+
+        }
+
+
+        .product-info-box {
+
+            max-width: 850px;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius:
+                var(--radius);
+
+            border:
+                1px solid
+                var(--border);
+
+        }
+
+
+        .product-info-box h2 {
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .product-info-box p {
+
+            color:
+                var(--text-light);
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .organic-list {
+
+            list-style: none;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    2,
+                    1fr
+                );
+
+            gap: 10px;
+
+        }
+
+
+        .organic-list li {
+
+            padding: 10px;
+
+            background:
+                var(--primary-light);
+
+            border-radius:
+                var(--radius-sm);
+
+            font-size: 0.85rem;
+
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+
+            .product-detail-grid {
+
+                grid-template-columns: 1fr;
+
+                gap: 35px;
+
+            }
+
+
+            .product-detail-image {
+
+                min-height: 350px;
+
+                font-size: 8rem;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .product-type-options,
+            .product-actions,
+            .product-features,
+            .organic-list {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .product-detail-image {
+
+                min-height: 280px;
+
+                font-size: 6rem;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="container navbar-inner">
+
+
+        <a href="index.html"
+           class="logo">
+
+            🌱 KrushiLink
+
+        </a>
+
+
+        <nav class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html"
+               class="active">
+
+                Organic Produce
+
+            </a>
+
+            <a href="farmers.html">
+                Farmers
+            </a>
+
+            <a href="prebook.html">
+                Pre-Book
+            </a>
+
+            <a href="ready-to-cook.html">
+                Ready-to-Cook
+            </a>
+
+            <a href="bulk-orders.html">
+                Bulk Orders
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+
+            <a href="chat.html"
+               class="nav-icon">
+
+                💬
+
+            </a>
+
+
+            <a href="cart.html"
+               class="nav-icon">
+
+                🛒
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </a>
+
+
+            <a href="farmer-register.html"
+               class="btn btn-primary btn-small">
+
+                Join as Farmer
+
+            </a>
+
+
+        </div>
+
+
+        <button class="menu-toggle"
+                onclick="toggleMenu()">
+
+            ☰
+
+        </button>
+
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     BREADCRUMB
+===================================================== -->
+
+<section class="page-header">
+
+    <div class="container">
+
+
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <span>
+                /
+            </span>
+
+            <a href="products.html">
+                Organic Produce
+            </a>
+
+            <span>
+                /
+            </span>
+
+            <span>
+                Product
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PRODUCT DETAILS
+===================================================== -->
+
+<section class="product-page">
+
+    <div class="container">
+
+
+        <div class="product-detail-grid">
+
+
+            <!-- PRODUCT IMAGE -->
+
+            <div class="product-detail-image"
+                 id="productImage">
+
+                🍅
+
+                <span class="organic-badge">
+
+                    100% ORGANIC
+
+                </span>
+
+            </div>
+
+
+
+            <!-- PRODUCT INFORMATION -->
+
+            <div class="product-detail-info">
+
+
+                <span class="product-detail-category"
+                      id="productCategory">
+
+                    ORGANIC VEGETABLE
+
+                </span>
+
+
+                <h1 id="productName">
+
+                    Organic Tomatoes
+
+                </h1>
+
+
+                <p class="product-description-large"
+                   id="productDescription">
+
+                    Fresh naturally grown organic
+                    tomatoes directly from the farm.
+
+                </p>
+
+
+
+                <!-- FARMER -->
+
+                <div class="farmer-box">
+
+
+                    <div class="farmer-avatar">
+
+                        👨‍🌾
+
+                    </div>
+
+
+                    <div>
+
+                        <small>
+                            GROWN BY
+                        </small>
+
+
+                        <strong id="farmerName">
+
+                            Green Valley Farm
+
+                        </strong>
+
+
+                        <a id="farmerLink"
+                           href="farmer.html?id=green-valley">
+
+                            View Farmer Profile →
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PRICE -->
+
+                <div class="product-price">
+
+                    <strong id="productPrice">
+
+                        ₹40
+
+                    </strong>
+
+                    <span id="productUnit">
+
+                        / kg
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- PRODUCT TYPE -->
+
+                <span class="option-title">
+
+                    Choose Product Type
+
+                </span>
+
+
+                <div class="product-type-options">
+
+
+                    <button
+                        type="button"
+                        class="type-option selected"
+                        data-product-type="raw"
+                        onclick="selectProductType('raw')">
+
+                        <strong>
+                            🥬 Raw
+                        </strong>
+
+                        <span>
+                            Fresh whole produce
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="type-option"
+                        data-product-type="ready"
+                        onclick="selectProductType('ready')">
+
+                        <strong>
+                            🔪 Ready-to-Cook
+                        </strong>
+
+                        <span>
+                            Cleaned and cut
+                        </span>
+
+                    </button>
+
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    id="selectedProductType"
+                    value="raw"
+                >
+
+
+
+                <!-- QUANTITY -->
+
+                <div class="quantity-row">
+
+
+                    <span class="option-title">
+
+                        Quantity
+
+                    </span>
+
+
+                    <div class="quantity-control">
+
+
+                        <button
+                            type="button"
+                            onclick="decreaseQuantity('productQuantity')">
+
+                            −
+
+                        </button>
+
+
+                        <input
+                            type="number"
+                            id="productQuantity"
+                            value="1"
+                            min="1"
+                        >
+
+
+                        <button
+                            type="button"
+                            onclick="increaseQuantity('productQuantity')">
+
+                            +
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="product-actions">
+
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        onclick="addCurrentProductToCart()">
+
+                        🛒 Add to Cart
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-outline"
+                        onclick="buyCurrentProduct()">
+
+                        ⚡ Buy Now
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- CONTACT -->
+
+                <button
+                    type="button"
+                    class="btn btn-outline contact-farmer-btn"
+                    onclick="contactCurrentFarmer()">
+
+                    💬 Contact Farmer
+
+                </button>
+
+
+
+                <!-- FEATURES -->
+
+                <div class="product-features">
+
+
+                    <div class="product-feature">
+
+                        🌱
+                        <strong>
+                            Organic
+                        </strong>
+
+                    </div>
+
+
+                    <div class="product-feature">
+
+                        👨‍🌾
+                        <strong>
+                            Direct Farmer
+                        </strong>
+
+                    </div>
+
+
+                    <div class="product-feature">
+
+                        📍
+                        <strong>
+                            Farm Sourced
+                        </strong>
+
+                    </div>
+
+
+                    <div class="product-feature">
+
+                        🤝
+                        <strong>
+                            Direct Connection
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PRODUCT INFORMATION
+===================================================== -->
+
+<section class="product-info-section">
+
+    <div class="container">
+
+
+        <div class="product-info-box">
+
+
+            <span class="section-label">
+                ABOUT THE PRODUCE
+            </span>
+
+
+            <h2>
+                Fresh From The Farmer
+            </h2>
+
+
+            <p id="longDescription">
+
+                This organic produce is sourced
+                directly from farmers listed on
+                KrushiLink. Customers can communicate
+                directly with the farmer regarding
+                quantity, pricing and delivery.
+
+            </p>
+
+
+            <ul class="organic-list">
+
+
+                <li>
+                    ✓ Organic farming
+                </li>
+
+
+                <li>
+                    ✓ Direct farmer connection
+                </li>
+
+
+                <li>
+                    ✓ Fresh farm produce
+                </li>
+
+
+                <li>
+                    ✓ Raw option available
+                </li>
+
+
+                <li>
+                    ✓ Ready-to-cook option
+                </li>
+
+
+                <li>
+                    ✓ Farmer information available
+                </li>
+
+
+            </ul>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="container">
+
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <a href="index.html"
+                   class="logo footer-logo">
+
+                    🌱 KrushiLink
+
+                </a>
+
+
+                <p>
+
+                    Connecting customers
+                    directly with organic
+                    farmers.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Shop
+                </h3>
+
+                <a href="products.html">
+                    Organic Produce
+                </a>
+
+                <a href="ready-to-cook.html">
+                    Ready-to-Cook
+                </a>
+
+                <a href="prebook.html">
+                    Pre-Book
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Connect
+                </h3>
+
+                <a href="farmers.html">
+                    Farmers
+                </a>
+
+                <a href="chat.html">
+                    Chat
+                </a>
+
+                <a href="bulk-orders.html">
+                    Bulk Orders
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    KrushiLink
+                </h3>
+
+                <a href="about.html">
+                    About
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+                <a href="farmer-register.html">
+                    Join as Farmer
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 KrushiLink.
+                Organic From Farmers.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     PRODUCT DATA + PAGE JAVASCRIPT
+===================================================== -->
+
+<script src="js/script.js"></script>
+
+
+<script>
+
+
+/* =====================================================
+   PRODUCT DATABASE
+===================================================== */
+
+const productDatabase = {
+
+
+    tomato: {
+
+        name:
+            "Organic Tomatoes",
+
+        category:
+            "ORGANIC VEGETABLE",
+
+        image:
+            "🍅",
+
+        price:
+            40,
+
+        unit:
+            "kg",
+
+        farmer:
+            "Green Valley Farm",
+
+        farmerId:
+            "green-valley",
+
+        description:
+            "Fresh naturally grown organic tomatoes directly from the farm."
+
+    },
+
+
+    carrot: {
+
+        name:
+            "Organic Carrots",
+
+        category:
+            "ORGANIC VEGETABLE",
+
+        image:
+            "🥕",
+
+        price:
+            50,
+
+        unit:
+            "kg",
+
+        farmer:
+            "Sunrise Organic Farm",
+
+        farmerId:
+            "sunrise",
+
+        description:
+            "Fresh crunchy organic carrots grown without synthetic chemicals."
+
+    },
+
+
+    spinach: {
+
+        name:
+            "Organic Spinach",
+
+        category:
+            "ORGANIC VEGETABLE",
+
+        image:
+            "🥬",
+
+        price:
+            30,
+
+        unit:
+            "bunch",
+
+        farmer:
+            "Fresh Roots Farm",
+
+        farmerId:
+            "fresh-roots",
+
+        description:
+            "Fresh leafy organic spinach harvested directly from the farm."
+
+    },
+
+
+    apple: {
+
+        name:
+            "Organic Apples",
+
+        category:
+            "ORGANIC FRUIT",
+
+        image:
+            "🍎",
+
+        price:
+            120,
+
+        unit:
+            "kg",
+
+        farmer:
+            "Hill Harvest Farm",
+
+        farmerId:
+            "hill-harvest",
+
+        description:
+            "Fresh naturally grown organic apples sourced directly from farmers."
+
+    },
+
+
+    orange: {
+
+        name:
+            "Organic Oranges",
+
+        category:
+            "ORGANIC FRUIT",
+
+        image:
+            "🍊",
+
+        price:
+            80,
+
+        unit:
+            "kg",
+
+        farmer:
+            "Sunrise Organic Farm",
+
+        farmerId:
+            "sunrise",
+
+        description:
+            "Juicy seasonal oranges grown and harvested by organic farmers."
+
+    },
+
+
+    broccoli: {
+
+        name:
+            "Organic Broccoli",
+
+        category:
+            "ORGANIC VEGETABLE",
+
+        image:
+            "🥦",
+
+        price:
+            90,
+
+        unit:
+            "kg",
+
+        farmer:
+            "Fresh Roots Farm",
+
+        farmerId:
+            "fresh-roots",
+
+        description:
+            "Fresh organic broccoli from an upcoming farm harvest."
+
+    },
+
+
+    capsicum: {
+
+        name:
+            "Organic Capsicum",
+
+        category:
+            "ORGANIC VEGETABLE",
+
+        image:
+            "🫑",
+
+        price:
+            70,
+
+        unit:
+            "kg",
+
+        farmer:
+            "Green Valley Farm",
+
+        farmerId:
+            "green-valley",
+
+        description:
+            "Fresh green capsicum grown organically and harvested from the farm."
+
+    },
+
+
+    banana: {
+
+        name:
+            "Organic Bananas",
+
+        category:
+            "ORGANIC FRUIT",
+
+        image:
+            "🍌",
+
+        price:
+            60,
+
+        unit:
+            "dozen",
+
+        farmer:
+            "Hill Harvest Farm",
+
+        farmerId:
+            "hill-harvest",
+
+        description:
+            "Naturally ripened organic bananas sourced directly from farmers."
+
+    }
+
+};
+
+
+
+/* =====================================================
+   GET PRODUCT ID FROM URL
+===================================================== */
+
+const urlParams =
+    new URLSearchParams(
+        window.location.search
+    );
+
+
+const productId =
+    urlParams.get("id") || "tomato";
+
+
+const product =
+    productDatabase[productId] ||
+    productDatabase.tomato;
+
+
+
+/* =====================================================
+   DISPLAY PRODUCT
+===================================================== */
+
+document.title =
+    `${product.name} | KrushiLink`;
+
+
+document.getElementById(
+    "productImage"
+).firstChild.textContent =
+    product.image;
+
+
+document.getElementById(
+    "productCategory"
+).textContent =
+    product.category;
+
+
+document.getElementById(
+    "productName"
+).textContent =
+    product.name;
+
+
+document.getElementById(
+    "productDescription"
+).textContent =
+    product.description;
+
+
+document.getElementById(
+    "longDescription"
+).textContent =
+    product.description +
+    " Customers can contact the farmer directly through KrushiLink to discuss quantity, pricing and delivery.";
+
+
+document.getElementById(
+    "farmerName"
+).textContent =
+    product.farmer;
+
+
+document.getElementById(
+    "farmerLink"
+).href =
+    `farmer.html?id=${product.farmerId}`;
+
+
+document.getElementById(
+    "farmerLink"
+).textContent =
+    "View Farmer Profile →";
+
+
+document.getElementById(
+    "productPrice"
+).textContent =
+    `₹${product.price}`;
+
+
+document.getElementById(
+    "productUnit"
+).textContent =
+    ` / ${product.unit}`;
+
+
+
+/* =====================================================
+   CURRENT PRODUCT CART
+===================================================== */
+
+function getSelectedQuantity() {
+
+    const quantity =
+        parseInt(
+            document.getElementById(
+                "productQuantity"
+            ).value
+        );
+
+
+    if (
+        !quantity ||
+        quantity < 1
+    ) {
+
+        return 1;
+
+    }
+
+
+    return quantity;
+
+}
+
+
+
+/* =====================================================
+   ADD CURRENT PRODUCT
+===================================================== */
+
+function addCurrentProductToCart() {
+
+
+    const quantity =
+        getSelectedQuantity();
+
+
+    const productType =
+        document.getElementById(
+            "selectedProductType"
+        ).value;
+
+
+    addToCart({
+
+        id:
+            product.id || productId,
+
+        name:
+            product.name,
+
+        price:
+            product.price,
+
+        unit:
+            product.unit,
+
+        farmer:
+            product.farmer,
+
+        type:
+            productType,
+
+        quantity:
+            quantity
+
+    });
+
+}
+
+
+
+/* =====================================================
+   BUY CURRENT PRODUCT
+===================================================== */
+
+function buyCurrentProduct() {
+
+
+    const quantity =
+        getSelectedQuantity();
+
+
+    const productType =
+        document.getElementById(
+            "selectedProductType"
+        ).value;
+
+
+    clearCart();
+
+
+    addToCart({
+
+        id:
+            productId,
+
+        name:
+            product.name,
+
+        price:
+            product.price,
+
+        unit:
+            product.unit,
+
+        farmer:
+            product.farmer,
+
+        type:
+            productType,
+
+        quantity:
+            quantity
+
+    });
+
+
+    setTimeout(
+        function () {
+
+            window.location.href =
+                "cart.html";
+
+        },
+        400
+    );
+
+}
+
+
+
+/* =====================================================
+   CONTACT CURRENT FARMER
+===================================================== */
+
+function contactCurrentFarmer() {
+
+
+    localStorage.setItem(
+        "selectedFarmer",
+        product.farmer
+    );
+
+
+    window.location.href =
+        `chat.html?farmer=${product.farmerId}`;
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
